@@ -19,7 +19,7 @@ export function allJobs():JobDetail[]{
     const a=j.address||{};
     return {id:j.id,job,status,storedStatus:'published',version:1,isOwner:false,createdAt:at,updatedAt:at,publishedAt:at,company:null,
       employer:e,education:j.education||'',remoteCountry:j.remoteCountry||'PK',
-      address:{streetAddress:a.streetAddress||e?.streetAddress||'',addressLocality:a.addressLocality||job.city,addressRegion:a.addressRegion||(/rawalpindi/i.test(job.city)?'Punjab':'Islamabad Capital Territory'),postalCode:a.postalCode||''}} as JobDetail;
+      address:job.mode==='Remote'&&!a.addressLocality?{streetAddress:'',addressLocality:'',addressRegion:'',postalCode:''}:{streetAddress:a.streetAddress||'',addressLocality:a.addressLocality||job.city,addressRegion:a.addressRegion||(/rawalpindi/i.test(job.city)?'Punjab':'Islamabad Capital Territory'),postalCode:a.postalCode||''}} as JobDetail;
   });
 }
 export const openJobs=()=>allJobs().filter(j=>j.status==='published');
@@ -42,7 +42,7 @@ export function jobPostingSchema(r:JobDetail,url:string){
   const s:Record<string,unknown>={'@type':'JobPosting',title:j.title,
     description:htmlText(j.description)+'<p><strong>Requirements</strong></p>'+htmlText(j.requirements)+(j.benefits?'<p><strong>Benefits</strong></p>'+htmlText(j.benefits):''),
     datePosted:r.publishedAt,hiringOrganization:org,
-    jobLocation:{'@type':'Place',address},
+    ...(r.address.addressLocality?{jobLocation:{'@type':'Place',address}}:{}),
     employmentType:EMP[j.type]||'OTHER',
     identifier:{'@type':'PropertyValue',name:j.companyName,value:r.id},
     directApply:false,url,industry:j.sector,totalJobOpenings:Number(j.vacancies)||1};

@@ -1,14 +1,15 @@
 {
-  "hirestaff": {"name": "HireStaff.pk", "sameAs": "https://hirestaff.pk/", "logo": "https://hirestaff.pk/images/hirestaff-logo.png", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
-  "hirenurse": {"name": "Hire Nurse", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
-  "hirecook": {"name": "Hire Cook", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
-  "estaff": {"name": "Estaff.pk", "sameAs": "https://estaff.pk/", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
-  "inventiveclicks": {"name": "Inventive Clicks", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
-  "seosyed": {"name": "SEO Syed", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
-  "mrppc": {"name": "MrPPC", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
-  "pinetravels": {"name": "Pine Travels", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
-  "visitpk": {"name": "Visit PK", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
-  "rxdirect": {"name": "RXDirect", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": ""},
-  "addresx": {"name": "Addresx", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": ""},
-  "availjob": {"name": "Availjob", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": ""}
+  "hirestaff": {"name": "HireStaff.pk", "sameAs": "https://hirestaff.pk/", "logo": "https://hirestaff.pk/images/hirestaff-logo.png", "streetAddress": "Office #3, Domino's Plaza, Street 3, Chaklala Scheme 3", "addressLocality": "Rawalpindi", "postalCode": "44000", "applyUrl": "https://hirestaff.pk/careers"},
+  "hirestaffisb": {"name": "Hire Staff Islamabad", "sameAs": "", "logo": "", "streetAddress": "Office No. 4, 2nd Floor, Al-Bilal Plaza, Chandni Chowk", "addressLocality": "Rawalpindi", "postalCode": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "hirenurse": {"name": "Hire Nurse", "sameAs": "", "logo": "", "streetAddress": "", "addressLocality": "", "postalCode": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "hirecook": {"name": "Hire Cook", "sameAs": "", "logo": "", "streetAddress": "", "addressLocality": "", "postalCode": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "estaff": {"name": "estaff.pk", "sameAs": "", "logo": "https://estaff.pk/brand/logo.webp", "streetAddress": "2nd Floor, Al-Bilal Plaza, Chandni Chowk", "addressLocality": "Rawalpindi", "postalCode": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "rxdirect": {"name": "RX Direct (SMC-Private) Limited", "sameAs": "", "logo": "https://rxdirect.pk/brand/rxdirect-logo.png", "streetAddress": "Al-Bilal Plaza, Chandni Chowk", "addressLocality": "Rawalpindi", "postalCode": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "pinetravels": {"name": "Pine Travel", "sameAs": "", "logo": "https://pinetravels.com/images/pine-travel-logo.png", "streetAddress": "", "addressLocality": "Rawalpindi", "postalCode": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "visitpk": {"name": "VisitPK", "sameAs": "", "logo": "https://visitpk.com/wp-content/uploads/2026/10/VisitPK-Logo-Header-tight.svg", "streetAddress": "", "addressLocality": "", "postalCode": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "seosyed": {"name": "SEO Syed", "sameAs": "", "logo": "https://seosyed.com/seosyed-logo.png", "streetAddress": "", "addressLocality": "", "postalCode": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "inventiveclicks": {"name": "Inventive Clicks", "sameAs": "", "logo": "https://inventiveclicks.com/brand/ic-logo.png", "streetAddress": "", "addressLocality": "", "postalCode": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "mrppc": {"name": "MrPPC", "sameAs": "", "logo": "", "streetAddress": "", "addressLocality": "", "postalCode": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "availjob": {"name": "AvailJob", "sameAs": "", "logo": "", "streetAddress": "", "addressLocality": "", "postalCode": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "addresx": {"name": "Addresx", "sameAs": "", "logo": "", "streetAddress": "", "addressLocality": "", "postalCode": "", "applyUrl": ""}
 }

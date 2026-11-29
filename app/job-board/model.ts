@@ -33,7 +33,7 @@ export function jobErrors(j:Job,now=Date.now()):string[]{const errors:string[]=[
  return errors;
 }
 export function jobStatus(status:string,expiresAt:number,now=Date.now()):JobStatus{return status==='published'&&expiresAt<now?'expired':status as JobStatus}
-export function salaryLabel(j:Pick<Job,'salaryMin'|'salaryMax'|'currency'|'payPeriod'>){const n=(s:string)=>Number(s).toLocaleString('en-PK');if(!j.salaryMin&&!j.salaryMax)return 'Salary not disclosed';return j.currency+' '+(j.salaryMin&&j.salaryMax?n(j.salaryMin)+'–'+n(j.salaryMax):j.salaryMin?'from '+n(j.salaryMin):'up to '+n(j.salaryMax))+' / '+j.payPeriod}
+export function salaryLabel(j:Pick<Job,'salaryMin'|'salaryMax'|'currency'|'payPeriod'>){const n=(s:string)=>Number(s).toLocaleString('en-PK');if(!j.salaryMin&&!j.salaryMax)return 'Market competitive';return j.currency+' '+(j.salaryMin&&j.salaryMax?n(j.salaryMin)+'–'+n(j.salaryMax):j.salaryMin?'from '+n(j.salaryMin):'up to '+n(j.salaryMax))+' / '+j.payPeriod}
 export function dateText(value:string){if(!value)return '';const d=new Date(value+'T12:00:00+05:00');return Number.isNaN(d.getTime())?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Karachi'})}
 export function applicationURL(j:Job){return j.applyMethod==='email'?'mailto:'+encodeURIComponent(j.applyEmail)+'?subject='+encodeURIComponent('Application: '+j.title):webURL(j.applyUrl)}
 export async function jobsRequest(url:string,options?:RequestInit){const r=await fetch(url,options);let b;try{b=await r.json()}catch{throw new Error('Cloud job posting is available on the hosted site. Your draft stays on this device.')}if(!r.ok)throw new Error(b.error||'The request could not be completed.');return b}

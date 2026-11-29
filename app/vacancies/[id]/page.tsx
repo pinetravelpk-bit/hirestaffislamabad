@@ -27,7 +27,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
   const crumbs={'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:abs('/')},{'@type':'ListItem',position:2,name:'Find jobs',item:abs('/find-jobs/')},{'@type':'ListItem',position:3,name:j.title,item:url}]};
   const place=j.area?(j.area.includes(j.city)?j.area:`${j.area}, ${j.city}`):j.city;
   const lines=(s:string)=>s.split('\n').map(l=>l.trim()).filter(Boolean);
-  const facts:[string,string][]=[['Employer',j.companyName],['Location',`${place}, Pakistan`],['Job type',j.type],['Work arrangement',j.mode],['Sector',j.sector],['Openings',j.vacancies],['Salary',salaryLabel(j)||'Discussed at interview'],['Education',r.education||'—'],['Experience',j.experience||'—'],['Posted',dateText(r.publishedAt||'')],['Apply by',dateText(j.deadline)||'Open until filled']];
+  const facts:[string,string][]=[['Employer',j.companyName],['Location',j.mode==='Remote'?place:`${place}, Pakistan`],['Job type',j.type],['Work arrangement',j.mode],['Sector',j.sector],['Openings',j.vacancies],['Salary',salaryLabel(j)||'Discussed at interview'],['Education',r.education||'—'],['Experience',j.experience||'—'],['Posted',dateText(r.publishedAt||'')],['Apply by',dateText(j.deadline)||'Open until filled']];
   return <div className="nx hb-app vc">
     <JsonLd data={[crumbs,...(open?[jobPostingSchema(r,url)]:[])]}/>
     <Header/>
