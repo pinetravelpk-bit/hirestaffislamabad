@@ -34,3 +34,12 @@ Add genuine vacancies only. Each entry:
 
 Jobs disappear from the board automatically after their `deadline` (Pakistan time).
 Commit and push — the site redeploys and the sitemap updates.
+
+## Employers (`employers.json`) and extra job fields
+
+Each job can reference an employer by key (`"employer": "hirestaff"`). Employer entries hold
+`name`, `sameAs` (website), `logo` (image URL), `streetAddress` and `applyUrl`; these feed the
+JobPosting `hiringOrganization` and address. Optional job fields: `education`,
+`address` (`streetAddress`, `addressLocality`, `addressRegion`, `postalCode`) and, for fully
+remote jobs (`"mode": "Remote"`), `remoteCountry` (default `PK`). Leave salary fields empty
+rather than guessing — fill `salaryMin`/`salaryMax` with real figures to add `baseSalary`.

@@ -1,7 +1,7 @@
 import {webURL} from '../builders/model';
 export const jobTypes=['Full-time','Part-time','Contract','Temporary','Internship'];
 export const workModes=['On-site','Hybrid','Remote'];
-export const sectors=['Corporate','Domestic','Skilled & technical','Hospitality','Retail & service','Other'];
+export const sectors=['Corporate','Healthcare','IT & technical','Sales & marketing','Finance & accounts','HR & administration','Customer service','Travel & tourism','Domestic','Skilled & technical','Hospitality','Retail & service','Other'];
 export const currencies=['PKR','USD','AED','SAR'];
 export type Job={title:string;companyName:string;companyId:string;sector:string;city:string;area:string;type:string;mode:string;salaryMin:string;salaryMax:string;currency:string;payPeriod:string;vacancies:string;experience:string;description:string;requirements:string;benefits:string;applyMethod:'url'|'email';applyUrl:string;applyEmail:string;deadline:string};
 export type JobStatus='draft'|'published'|'closed'|'expired';

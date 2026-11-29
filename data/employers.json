@@ -1,0 +1,14 @@
+{
+  "hirestaff": {"name": "HireStaff.pk", "sameAs": "https://hirestaff.pk/", "logo": "https://hirestaff.pk/images/hirestaff-logo.png", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "hirenurse": {"name": "Hire Nurse", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "hirecook": {"name": "Hire Cook", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "estaff": {"name": "Estaff.pk", "sameAs": "https://estaff.pk/", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "inventiveclicks": {"name": "Inventive Clicks", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "seosyed": {"name": "SEO Syed", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "mrppc": {"name": "MrPPC", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "pinetravels": {"name": "Pine Travels", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "visitpk": {"name": "Visit PK", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": "https://hirestaff.pk/careers"},
+  "rxdirect": {"name": "RXDirect", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": ""},
+  "addresx": {"name": "Addresx", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": ""},
+  "availjob": {"name": "Availjob", "sameAs": "", "logo": "", "streetAddress": "", "applyUrl": ""}
+}
