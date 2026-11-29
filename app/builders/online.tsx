@@ -2,7 +2,7 @@
 import {useEffect,useState} from 'react';
 import type {CV} from './model';
 
-type State={user:{username:string}|null;cv:{published:boolean;showContact:boolean;views:number;updated:string}|null;error?:string;message?:string;data?:unknown};
+type State={apps?:{ref:string;job_id:string;job_title:string;employer:string;status:string;created:string}[];user:{username:string}|null;cv:{published:boolean;showContact:boolean;views:number;updated:string}|null;error?:string;message?:string;data?:unknown};
 
 export async function account(payload?:Record<string,unknown>,query=''):Promise<State>{
   const r=await fetch('/api/account/'+query,payload?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}:{cache:'no-store'});

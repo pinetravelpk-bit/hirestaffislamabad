@@ -11,7 +11,8 @@ type Row={data:string;published:number;show_contact:number;views:number;updated:
 async function state(){
   const u=await currentUser();if(!u)return {user:null,cv:null};
   const r=getDb().prepare('SELECT data,published,show_contact,views,updated FROM cvs WHERE user_id=?').get(u.id) as Row|undefined;
-  return {user:{username:u.username},cv:r?{published:!!r.published,showContact:!!r.show_contact,views:Number(r.views),updated:r.updated}:null};
+  const apps=getDb().prepare('SELECT ref,job_id,job_title,employer,status,created FROM applications WHERE user_id=? ORDER BY created DESC LIMIT 50').all(u.id);
+  return {apps,user:{username:u.username},cv:r?{published:!!r.published,showContact:!!r.show_contact,views:Number(r.views),updated:r.updated}:null};
 }
 
 export async function GET(req:Request){

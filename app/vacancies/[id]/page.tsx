@@ -2,7 +2,8 @@ import {notFound} from 'next/navigation';
 import type {Metadata} from 'next';
 import {Header,Icon,Tag} from '../../next/ui';
 import {allJobs,jobById,jobPostingSchema} from '../../../lib/jobs';
-import {applicationURL,salaryLabel,dateText} from '../../job-board/model';
+import {salaryLabel,dateText} from '../../job-board/model';
+import ApplyForm from './apply-form';
 import {site,abs} from '../../../lib/site';
 import {JsonLd} from '../../../lib/seo';
 import '../../next/next.css';
@@ -36,7 +37,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
       <div className="vc-head">
         <div><p className="nx-kicker">{j.sector.toUpperCase()} · {j.city.toUpperCase()}</p><h1>{j.title}</h1><p className="vc-company">{r.employer?.sameAs?<a href={r.employer.sameAs} rel="noopener">{j.companyName}</a>:j.companyName} · {place}</p>
           <div className="hb-wrap"><Tag tone="lime">{j.type}</Tag><Tag>{j.mode}</Tag><Tag>{j.vacancies} opening{j.vacancies==='1'?'':'s'}</Tag></div></div>
-        {open?<a className="nx-btn nx-dark" href={applicationURL(j)} target="_blank" rel="noopener noreferrer">Apply now <Icon name="proof"/></a>:<span className="vc-closed">Applications closed</span>}
+        {open?<a className="nx-btn nx-dark" href="#apply">Apply now <Icon name="proof"/></a>:<span className="vc-closed">Applications closed</span>}
       </div>
       <div className="vc-grid">
         <article className="vc-body">
@@ -46,10 +47,10 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
           <h2>Requirements</h2>
           <ul>{lines(j.requirements).map(l=><li key={l}>{l.replace(/^•\s*/,'')}</li>)}</ul>
           {j.benefits&&<><h2>Benefits</h2><p>{j.benefits}</p></>}
-          {open&&<p><a className="nx-btn nx-dark" href={applicationURL(j)} target="_blank" rel="noopener noreferrer">Apply for {j.title}</a></p>}
+          {open&&<section id="apply" className="ap-section"><h2>Apply for this job</h2><p>Send your application directly on Hirestaff Islamabad. It takes about two minutes.</p><ApplyForm jobId={r.id} title={j.title}/></section>}
           <p className="nx-note">Applying is free. Never pay anyone to apply for a job. Report suspicious requests to the Hirestaff team.</p>
         </article>
-        <aside className="vc-facts"><h2>Job overview</h2><dl>{facts.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><a className="nx-btn nx-outline nx-full" href="/cv/">Build a free CV first</a></aside>
+        <aside className="vc-facts"><h2>Job overview</h2><dl>{facts.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>{open&&<a className="nx-btn nx-dark nx-full" href="#apply" style={{marginBottom:10}}>Apply now</a>}<a className="nx-btn nx-outline nx-full" href="/cv/">Build a free CV first</a></aside>
       </div>
     </main>
   </div>;

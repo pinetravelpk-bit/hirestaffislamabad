@@ -29,7 +29,7 @@ export default function AccountPage(){
           <p className="nx-note">{s.cv.views} views · last saved {new Date(s.cv.updated).toLocaleString()}</p></>
         :<p>You have not published a CV yet.</p>}
         <div className="hb-wrap"><a className="nx-btn nx-dark" href="/cv/">Edit my CV</a><button className="nx-btn nx-outline" onClick={()=>run({action:'logout'})}>Log out</button></div></section>
-      <section className="oc-panel"><h3>Change password</h3><form onSubmit={e=>{e.preventDefault();run({action:'password',...pw}).then(()=>setPw({current:'',next:''}))}}>
+      <section className="oc-panel"><h3>My job applications</h3>{s.apps?.length?<ul className="oc-apps">{s.apps.map(x=><li key={x.ref}><a href={'/vacancies/'+x.job_id+'/'}>{x.job_title}</a> · {x.employer}<br/><small>{x.ref} · {new Date(x.created).toLocaleDateString()} · <b style={{textTransform:'capitalize'}}>{x.status}</b></small></li>)}</ul>:<p className="nx-note">Applications you send while logged in appear here. <a href="/find-jobs/">Find jobs</a></p>}</section><section className="oc-panel"><h3>Change password</h3><form onSubmit={e=>{e.preventDefault();run({action:'password',...pw}).then(()=>setPw({current:'',next:''}))}}>
         <label className="nx-field">Current password<input type="password" autoComplete="current-password" value={pw.current} onChange={e=>setPw({...pw,current:e.target.value})} required/></label>
         <label className="nx-field">New password<input type="password" autoComplete="new-password" minLength={8} value={pw.next} onChange={e=>setPw({...pw,next:e.target.value})} required/></label>
         <button className="nx-btn nx-dark" disabled={busy}>Change password</button></form></section>

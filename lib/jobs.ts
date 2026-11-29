@@ -45,7 +45,7 @@ export function jobPostingSchema(r:JobDetail,url:string){
     ...(r.address.addressLocality?{jobLocation:{'@type':'Place',address}}:{}),
     employmentType:EMP[j.type]||'OTHER',
     identifier:{'@type':'PropertyValue',name:j.companyName,value:r.id},
-    directApply:false,url,industry:j.sector,totalJobOpenings:Number(j.vacancies)||1};
+    directApply:true,url,industry:j.sector,totalJobOpenings:Number(j.vacancies)||1};
   if(j.deadline)s.validThrough=`${j.deadline}T23:59:59+05:00`;
   if(j.mode==='Remote'){s.jobLocationType='TELECOMMUTE';s.applicantLocationRequirements={'@type':'Country',name:r.remoteCountry==='PK'?'Pakistan':r.remoteCountry}}
   if(j.salaryMin||j.salaryMax){const v:Record<string,unknown>={'@type':'QuantitativeValue',unitText:j.payPeriod.toUpperCase()};if(j.salaryMin&&j.salaryMax&&j.salaryMin!==j.salaryMax){v.minValue=Number(j.salaryMin);v.maxValue=Number(j.salaryMax)}else v.value=Number(j.salaryMin||j.salaryMax);s.baseSalary={'@type':'MonetaryAmount',currency:j.currency,value:v}}
