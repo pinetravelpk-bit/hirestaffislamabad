@@ -1,3 +1,5 @@
+export const dynamic='force-dynamic';
+export const runtime='nodejs';
 import {openJobs,summary} from '../../../lib/jobs';
 const json=(b:unknown,status=200)=>Response.json(b,{status,headers:{'Cache-Control':'public, max-age=60'}});
 export function GET(req:Request){
@@ -9,4 +11,22 @@ export function GET(req:Request){
     .sort((a,b)=>(b.publishedAt||'').localeCompare(a.publishedAt||''));
   return json({jobs:list.slice((page-1)*size,page*size).map(summary),total:list.length,hasMore:page*size<list.length});
 }
-export function POST(){return Response.json({error:'Online publishing is reviewed by our team. Use “Send to Hire Staff Islamabad” to submit this vacancy free.'},{status:403})}
+// Employer job-post submissions: stored as pending until an admin approves them.
+export async function POST(req:Request){
+  const {sameOrigin,limited}=await import('../../../lib/auth');
+  const {ensureSeeded}=await import('../../../lib/jobs');
+  const {normalizeJob,jobErrors}=await import('../../job-board/model');
+  const no=(error:string,status=400)=>Response.json({error},{status,headers:{'Cache-Control':'no-store'}});
+  if(!sameOrigin(req))return no('Request blocked.',403);
+  if(limited(req,'post-job',5,3600000))return no('Too many job posts from this connection. Please try again later.',429);
+  let b:Record<string,unknown>;try{b=await req.json()}catch{return no('Invalid request.')}
+  if(b.authorized!==true)return no('Confirm you are authorised to post this vacancy.');
+  const job=normalizeJob(b.job);const errs=jobErrors(job);if(errs.length)return no(errs.join(' '));
+  const c=(b.contact||{}) as Record<string,unknown>;const s=(v:unknown,m:number)=>typeof v==='string'?v.trim().slice(0,m):'';
+  const contact={name:s(c.name,100),phone:s(c.phone,30),email:s(c.email,150)};
+  if(contact.name.length<2||contact.phone.replace(/\D/g,'').length<10)return no('Add your name and phone number so our team can verify the vacancy.');
+  const base=(job.title+'-'+job.city).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'job';
+  const id=base+'-'+Math.random().toString(36).slice(2,7);const now=new Date().toISOString();
+  ensureSeeded().prepare("INSERT INTO jobs(id,data,employer,status,source,submitter,published_at,created,updated) VALUES(?,?,'','pending','employer',?,'',?,?)").run(id,JSON.stringify({job}),JSON.stringify(contact),now,now);
+  return Response.json({ok:true,id},{headers:{'Cache-Control':'no-store'}});
+}

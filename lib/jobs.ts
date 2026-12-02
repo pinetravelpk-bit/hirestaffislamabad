@@ -1,26 +1,52 @@
-import raw from '../data/jobs.json';
-import employers from '../data/employers.json';
+import seedJobs from '../data/jobs.json';
+import seedEmployers from '../data/employers.json';
+import {getDb} from './db';
 import {normalizeJob,type Job,type JobRecord,type JobSummary} from '../app/job-board/model';
 
-export type Employer={name:string;sameAs:string;logo:string;streetAddress:string;applyUrl:string};
+export type Employer={name:string;sameAs:string;logo:string;streetAddress:string;addressLocality?:string;postalCode?:string;applyUrl:string};
 export type Address={streetAddress:string;addressLocality:string;addressRegion:string;postalCode:string};
-type Stored={id:string;publishedAt?:string;closed?:boolean;employer?:string;education?:string;remoteCountry?:string;address?:Partial<Address>;job:Partial<Job>};
-export type JobDetail=JobRecord&{employer:Employer|null;education:string;address:Address;remoteCountry:string};
+export type Stored={id:string;publishedAt?:string;closed?:boolean;employer?:string;education?:string;remoteCountry?:string;address?:Partial<Address>;job:Partial<Job>};
+export type JobDetail=JobRecord&{employer:Employer|null;employerKey:string;education:string;address:Address;remoteCountry:string;adminStatus:string;source:string;submitter:string};
 
 const PK=5*3600000;
-const expired=(d:string)=>!!d&&Date.parse(d+'T23:59:59Z')-PK<Date.now();
-const emp=employers as Record<string,Employer>;
+export const expired=(d:string)=>!!d&&Date.parse(d+'T23:59:59Z')-PK<Date.now();
 
+// One-time import of the bundled vacancies and employers into the database.
+export function ensureSeeded(){
+  const db=getDb();
+  if(db.prepare("SELECT 1 FROM meta WHERE key='seeded'").get())return db;
+  const now=new Date().toISOString();
+  const ins=db.prepare('INSERT OR IGNORE INTO jobs(id,data,employer,status,source,published_at,created,updated) VALUES(?,?,?,?,?,?,?,?)');
+  for(const j of seedJobs as Stored[]){const {id,closed,publishedAt,employer,...rest}=j;ins.run(id,JSON.stringify(rest),employer||'',closed?'closed':'published','seed',publishedAt||now.slice(0,10),now,now)}
+  const ie=db.prepare('INSERT OR IGNORE INTO employers(key,data,updated) VALUES(?,?,?)');
+  for(const [k,v] of Object.entries(seedEmployers))ie.run(k,JSON.stringify(v),now);
+  db.prepare("INSERT INTO meta(key,value) VALUES('seeded',?)").run(now);
+  return db;
+}
+export function employerMap():Record<string,Employer>{
+  const rows=ensureSeeded().prepare('SELECT key,data FROM employers').all() as {key:string;data:string}[];
+  return Object.fromEntries(rows.map(r=>[r.key,JSON.parse(r.data)]));
+}
+type Row={id:string;data:string;employer:string;status:string;source:string;submitter:string;published_at:string;created:string;updated:string};
+export function toDetail(r:Row,emp:Record<string,Employer>):JobDetail{
+  const d=JSON.parse(r.data) as Omit<Stored,'id'>;
+  const job=normalizeJob(d.job);
+  const status=r.status==='closed'?'closed':r.status!=='published'?'draft':expired(job.deadline)?'expired':'published';
+  const at=r.published_at||r.created.slice(0,10);
+  const e=r.employer?emp[r.employer]||null:null;
+  const a=d.address||{};
+  return {id:r.id,job,status,storedStatus:r.status,version:1,isOwner:false,createdAt:r.created,updatedAt:r.updated,publishedAt:at,company:null,
+    employer:e,employerKey:r.employer,education:d.education||'',remoteCountry:d.remoteCountry||'PK',adminStatus:r.status,source:r.source,submitter:r.submitter,
+    address:job.mode==='Remote'&&!a.addressLocality?{streetAddress:'',addressLocality:'',addressRegion:'',postalCode:''}:{streetAddress:a.streetAddress||'',addressLocality:a.addressLocality||job.city,addressRegion:a.addressRegion||(/rawalpindi/i.test(job.city)?'Punjab':'Islamabad Capital Territory'),postalCode:a.postalCode||''}} as JobDetail;
+}
+// Every job the public can see (open, closed or expired); pending/rejected submissions are excluded.
 export function allJobs():JobDetail[]{
-  return (raw as Stored[]).filter(j=>j&&/^[a-z0-9-]{3,80}$/.test(j.id)).map(j=>{
-    const job=normalizeJob(j.job);const status=j.closed?'closed':expired(job.deadline)?'expired':'published';
-    const at=j.publishedAt||'2026-11-29';
-    const e=j.employer?emp[j.employer]||null:null;
-    const a=j.address||{};
-    return {id:j.id,job,status,storedStatus:'published',version:1,isOwner:false,createdAt:at,updatedAt:at,publishedAt:at,company:null,
-      employer:e,education:j.education||'',remoteCountry:j.remoteCountry||'PK',
-      address:job.mode==='Remote'&&!a.addressLocality?{streetAddress:'',addressLocality:'',addressRegion:'',postalCode:''}:{streetAddress:a.streetAddress||'',addressLocality:a.addressLocality||job.city,addressRegion:a.addressRegion||(/rawalpindi/i.test(job.city)?'Punjab':'Islamabad Capital Territory'),postalCode:a.postalCode||''}} as JobDetail;
-  });
+  const db=ensureSeeded();const emp=employerMap();
+  return (db.prepare("SELECT * FROM jobs WHERE status IN ('published','closed') ORDER BY published_at DESC,created DESC").all() as Row[]).map(r=>toDetail(r,emp));
+}
+export function adminJobs():JobDetail[]{
+  const db=ensureSeeded();const emp=employerMap();
+  return (db.prepare('SELECT * FROM jobs ORDER BY created DESC').all() as Row[]).map(r=>toDetail(r,emp));
 }
 export const openJobs=()=>allJobs().filter(j=>j.status==='published');
 export const jobById=(id:string)=>allJobs().find(j=>j.id===id);

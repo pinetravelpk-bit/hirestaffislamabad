@@ -44,5 +44,10 @@ export async function POST(req:Request){
     getDb().prepare('UPDATE applications SET status=?,notes=? WHERE id=?').run(status,notes,id);
     return json({ok:true});
   }
+  if(action==='delete'){
+    const r=getDb().prepare('SELECT cv_file FROM applications WHERE id=?').get(Number(b.id)) as {cv_file:string}|undefined;
+    if(r?.cv_file&&/^HS-[\dA-Z-]+\.(pdf|docx?)$/.test(r.cv_file)){const fs=await import('node:fs'),path=await import('node:path'),{dataDir}=await import('../../../lib/db');try{fs.unlinkSync(path.join(dataDir(),'cvs',r.cv_file))}catch{}}
+    getDb().prepare('DELETE FROM applications WHERE id=?').run(Number(b.id));return json({ok:true});
+  }
   return json({error:'Unknown action.'},400);
 }

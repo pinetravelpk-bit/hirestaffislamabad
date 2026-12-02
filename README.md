@@ -12,6 +12,17 @@ The original Hirestaff Next.js theme (v6) — homepage, Studio, job board, free 
 - Accounts and online CVs: username/password accounts (scrypt-hashed, SQLite via `node:sqlite` in `DATA_DIR`), public CV pages at `/cv/<username>/` with share links, and `/account/` to manage publishing, contact visibility, password and deletion.
 - SEO layer only: canonical URLs, Open Graph image, Organization/WebSite/WebApplication schema, `robots.txt`, `sitemap.xml`, `llms.txt`. The theme's fictional demo pages stay noindex.
 
+## Admin dashboard (`/admin/`)
+
+Set `ADMIN_PASSWORD` (10+ characters) in `/etc/hirestaffislamabad.env` and redeploy with `--force`.
+
+- **Dashboard:** applications, open jobs, job requests, users, employers, 14-day chart, latest applications.
+- **Applications:** filter by status/job, search, call/WhatsApp, CV download, status and private notes, delete, CSV export.
+- **Jobs:** create, edit, close/reopen and delete vacancies (stored in SQLite; `data/jobs.json` and `data/employers.json` are only imported once on first start).
+- **Job requests:** jobs submitted through *Post a job* wait here for approval or rejection.
+- **Employers:** name, logo, website (schema only), address.
+- **Users & CVs:** hide/show online CVs, delete users.
+
 ## Business details
 
 Contact details are **not** hard-coded. Set them as GitHub Actions *Variables* (or `.env.local` locally) — see `.env.example`. Only real details should be published; they feed the LocalBusiness schema.

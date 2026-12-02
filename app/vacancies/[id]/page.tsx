@@ -1,7 +1,7 @@
 import {notFound} from 'next/navigation';
 import type {Metadata} from 'next';
 import {Header,Icon,Tag} from '../../next/ui';
-import {allJobs,jobById,jobPostingSchema} from '../../../lib/jobs';
+import {jobById,jobPostingSchema} from '../../../lib/jobs';
 import {salaryLabel,dateText} from '../../job-board/model';
 import ApplyForm from './apply-form';
 import {site,abs} from '../../../lib/site';
@@ -10,8 +10,8 @@ import '../../next/next.css';
 import '../../job-board/jobs.css';
 import './vacancy.css';
 
-export const dynamicParams=false;
-export function generateStaticParams(){return allJobs().map(j=>({id:j.id}))}
+export const dynamic='force-dynamic';
+export const runtime='nodejs';
 
 export async function generateMetadata({params}:{params:Promise<{id:string}>}):Promise<Metadata>{
   const r=jobById((await params).id);if(!r)return {};
