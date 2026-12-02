@@ -2,5 +2,6 @@
 // site starts after deployment. Add a file here (and to the list) to publish a new batch.
 import shifa2026 from './2026-12-shifa.json';
 import profiles2026 from './2026-12-company-profiles.json';
-const batches=[shifa2026,profiles2026];
+import hospitals2026 from './2026-12-hospital-profiles.json';
+const batches=[shifa2026,profiles2026,hospitals2026];
 export default batches;

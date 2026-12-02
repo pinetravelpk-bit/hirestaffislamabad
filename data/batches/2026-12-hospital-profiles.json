@@ -1,0 +1,190 @@
+{
+ "name": "2026-12-hospital-profiles",
+ "employerProfiles": {
+  "pims": {
+   "sameAs": "",
+   "logo": "",
+   "applyUrl": "",
+   "type": "Hospital",
+   "industry": "Hospital & healthcare",
+   "addressLocality": "Islamabad",
+   "city": "Islamabad",
+   "postalCode": "44000",
+   "name": "Pakistan Institute of Medical Sciences (PIMS)",
+   "tagline": "Public teaching hospital and medical institute in G-8/3, Islamabad",
+   "area": "G-8/3",
+   "streetAddress": "Ibn-e-Sina Road, G-8/3",
+   "about": [
+    "The Pakistan Institute of Medical Sciences (PIMS) is a public, research-oriented teaching hospital in Islamabad, established in 1985 and planned as the premier hospital for the capital. It brings together hospital services, medical education and research.",
+    "PIMS includes the Islamabad Hospital, the Children’s Hospital and the Maternal & Child Health Care Centre, with departments spanning emergency and critical care, cardiology, nephrology, neurosurgery, oncology, burns, neonatology and many more.",
+    "PIMS is a government institution: its official vacancies are advertised through government recruitment channels. Always confirm a PIMS vacancy through official notices, and never pay anyone to apply."
+   ],
+   "services": [
+    "Accident & emergency",
+    "Critical care",
+    "Children’s Hospital",
+    "Maternal & child health",
+    "Cardiology",
+    "Nephrology",
+    "Neurosurgery",
+    "Oncology",
+    "Burn centre",
+    "Radiology & pathology"
+   ]
+  },
+  "aih": {
+   "sameAs": "",
+   "logo": "",
+   "applyUrl": "",
+   "type": "Hospital",
+   "industry": "Hospital & healthcare",
+   "addressLocality": "Islamabad",
+   "city": "Islamabad",
+   "postalCode": "44000",
+   "name": "Advanced International Hospital",
+   "tagline": "200-bed private tertiary care hospital in G-8 Markaz, Islamabad",
+   "area": "G-8 Markaz",
+   "streetAddress": "G-8 Markaz",
+   "about": [
+    "Advanced International Hospital (AIH) is a 200-bed private tertiary care hospital in G-8 Markaz, Islamabad. It provides multi-specialty medical and surgical care through outpatient clinics, inpatient wards, a 24/7 emergency department, critical care and an advanced diagnostic centre.",
+    "With more than 30 departments, AIH covers cardiology and cardiac surgery, general and laparoscopic surgery, gynaecology, paediatrics, orthopaedics, neurology, nephrology, oncology and more, along with ICU, CCU, NICU, dialysis and kidney and liver transplant programmes."
+   ],
+   "services": [
+    "24/7 emergency",
+    "ICU, CCU & NICU",
+    "Cardiology & cath lab",
+    "Kidney & liver transplant",
+    "Dialysis",
+    "General & laparoscopic surgery",
+    "Sunday OPD"
+   ]
+  },
+  "qih": {
+   "sameAs": "",
+   "logo": "",
+   "applyUrl": "",
+   "type": "Hospital",
+   "industry": "Hospital & healthcare",
+   "addressLocality": "Islamabad",
+   "city": "Islamabad",
+   "postalCode": "44000",
+   "name": "Quaid-e-Azam International Hospital",
+   "tagline": "Multi-specialty hospital on Peshawar Road near Golra Morr, Islamabad",
+   "area": "H-13, Golra Morr",
+   "streetAddress": "Peshawar Road (N-5), near Golra Morr, H-13",
+   "about": [
+    "Quaid-e-Azam International Hospital (QIH) is a private multi-specialty hospital on Peshawar Road (N-5) near Golra Morr, Islamabad, serving patients from Islamabad, Rawalpindi and the surrounding areas.",
+    "Its services include anaesthesiology, cardiology, dentistry, ENT and head & neck surgery, medicine, dermatology, gastroenterology and gynaecology & obstetrics, among other specialties."
+   ],
+   "services": [
+    "Cardiology",
+    "Medicine",
+    "Gynaecology & obstetrics",
+    "Gastroenterology",
+    "ENT / head & neck surgery",
+    "Dermatology",
+    "Dentistry",
+    "Anaesthesiology"
+   ]
+  },
+  "kulsum": {
+   "sameAs": "",
+   "logo": "",
+   "applyUrl": "",
+   "type": "Hospital",
+   "industry": "Hospital & healthcare",
+   "addressLocality": "Islamabad",
+   "city": "Islamabad",
+   "postalCode": "44000",
+   "name": "Kulsum International Hospital",
+   "tagline": "Private hospital at Kulsum Plaza, Blue Area, Islamabad",
+   "area": "Blue Area",
+   "streetAddress": "Kulsum Plaza, 2020 Blue Area, Jinnah Avenue",
+   "about": [
+    "Kulsum International Hospital (KIH) is a private hospital located at Kulsum Plaza on Jinnah Avenue in Blue Area, Islamabad — the city’s central business district.",
+    "KIH runs a Center for Surgical Excellence covering general, laparoscopic, bariatric, thoracic, vascular and robotic surgery, alongside cardiology, internal medicine and other specialist departments."
+   ],
+   "services": [
+    "General & laparoscopic surgery",
+    "Bariatric surgery",
+    "Thoracic & vascular surgery",
+    "Robotic surgery",
+    "Cardiology",
+    "Internal medicine"
+   ]
+  },
+  "gulbergmedical": {
+   "sameAs": "",
+   "logo": "",
+   "applyUrl": "",
+   "type": "Hospital",
+   "industry": "Hospital & healthcare",
+   "addressLocality": "Islamabad",
+   "city": "Islamabad",
+   "postalCode": "44000",
+   "name": "Gulberg Medical Center",
+   "tagline": "24/7 hospital in Gulberg Greens on the Islamabad Expressway",
+   "area": "Gulberg Greens",
+   "streetAddress": "Plot 30, Street 2, Gulberg Greens, Expressway Service Road",
+   "about": [
+    "Gulberg Medical Center is a hospital in Gulberg Greens, on the Expressway service road in Islamabad, serving the growing communities along the Islamabad Expressway.",
+    "It operates around the clock with emergency services, specialist consultations and inpatient care for local residents."
+   ],
+   "services": [
+    "24/7 emergency",
+    "Specialist clinics",
+    "Inpatient care",
+    "Diagnostics"
+   ]
+  },
+  "shahidakhaliq": {
+   "sameAs": "",
+   "logo": "",
+   "applyUrl": "",
+   "type": "Hospital",
+   "industry": "Hospital & healthcare",
+   "addressLocality": "Islamabad",
+   "city": "Islamabad",
+   "postalCode": "44000",
+   "name": "Shahida Khaliq Hospital",
+   "tagline": "Affordable private hospital in G-8/4, Islamabad",
+   "area": "G-8/4",
+   "streetAddress": "Plot 14, Street 22, G-8/4",
+   "about": [
+    "Shahida Khaliq Hospital (SKH) is a private hospital in G-8/4, Islamabad, founded to provide high-quality, affordable healthcare in the heart of the city, where private services are often expensive.",
+    "The hospital offers 24/7 emergency services, specialist consultations, inpatient care and an in-house pharmacy."
+   ],
+   "services": [
+    "24/7 emergency",
+    "Specialist consultations",
+    "Inpatient care",
+    "Pharmacy"
+   ]
+  },
+  "careplus": {
+   "sameAs": "",
+   "logo": "",
+   "applyUrl": "",
+   "type": "Hospital",
+   "industry": "Hospital & healthcare",
+   "addressLocality": "Islamabad",
+   "city": "Islamabad",
+   "postalCode": "44000",
+   "name": "Care+ Medical Centre",
+   "tagline": "50-bed medical centre in G-8 Markaz, Islamabad",
+   "area": "G-8 Markaz",
+   "streetAddress": "G-8 Markaz",
+   "about": [
+    "Care+ Medical Centre (CPMC) is a 50-bed healthcare facility in G-8 Markaz, Islamabad, focused on quality care at affordable rates.",
+    "Care+ has also opened a medical centre at Park View City, Islamabad, extending its services to residents in that area."
+   ],
+   "services": [
+    "Emergency care",
+    "Specialist clinics",
+    "Inpatient care",
+    "Diagnostics"
+   ]
+  }
+ },
+ "jobs": []
+}
