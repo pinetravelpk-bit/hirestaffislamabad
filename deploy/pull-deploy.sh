@@ -32,8 +32,9 @@ git checkout -q -B main origin/main
 git reset -q --hard origin/main
 
 set -a; [ -f "$ENV_FILE" ] && . "$ENV_FILE"; set +a
-npm ci --no-audit --no-fund --loglevel=error
-npm run build
+if ! npm ci --no-audit --no-fund --loglevel=error || ! npm run build; then
+  echo "[$(date)] BUILD FAILED for ${NEW:0:7} - the previous version is still live"; exit 1
+fi
 
 REL="$APP_DIR/releases/$(date +%Y%m%d%H%M%S)-${NEW:0:7}"
 mkdir -p "$REL"
