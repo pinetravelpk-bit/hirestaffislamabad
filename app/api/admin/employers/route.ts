@@ -19,7 +19,8 @@ export async function POST(req:Request){
     const name=s(b.name,150);if(name.length<2)return bad('Add the employer name.');
     let key=s(b.key,40).toLowerCase().replace(/[^a-z0-9-]/g,'');
     if(!key){key=name.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,30)||'employer';let k=2,base=key;while(db.prepare('SELECT 1 FROM employers WHERE key=?').get(key))key=base+k++}
-    const data={name,sameAs:url(b.sameAs),logo:url(b.logo),streetAddress:s(b.streetAddress,200),addressLocality:s(b.addressLocality,100),postalCode:s(b.postalCode,12),applyUrl:''};
+    const list=(v:unknown,m:number)=>s(v,m*200).split('\n').map(x=>x.trim()).filter(Boolean).slice(0,m);
+    const data={name,sameAs:url(b.sameAs),logo:url(b.logo),streetAddress:s(b.streetAddress,200),addressLocality:s(b.addressLocality,100),postalCode:s(b.postalCode,12),applyUrl:'',industry:s(b.industry,80),type:s(b.type,20)==='Hospital'?'Hospital':'',tagline:s(b.tagline,160),city:s(b.addressLocality,100),area:s(b.area,80),about:list(b.about,6),services:list(b.services,15)};
     db.prepare('INSERT INTO employers(key,data,updated) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET data=excluded.data,updated=excluded.updated').run(key,JSON.stringify(data),new Date().toISOString());
     // keep the company name shown on its jobs in sync
     for(const r of db.prepare('SELECT id,data FROM jobs WHERE employer=?').all(key) as {id:string;data:string}[]){const d=JSON.parse(r.data);d.job.companyName=name;db.prepare('UPDATE jobs SET data=? WHERE id=?').run(JSON.stringify(d),r.id)}

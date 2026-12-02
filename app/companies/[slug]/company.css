@@ -1,0 +1,31 @@
+.cp-main{padding-block:24px 80px}
+.cp-crumbs{font-size:13px;color:var(--muted);margin-bottom:20px}
+.cp-crumbs a{text-decoration:underline;text-underline-offset:3px}
+.cp-hero{display:grid;grid-template-columns:96px 1fr auto;gap:24px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:30px}
+.cp-logo{width:96px;height:96px;border-radius:20px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 26px #2e33241a}
+.cp-logo img{max-width:86%;max-height:86%;object-fit:contain}
+.cp-logo span{font-size:30px;font-weight:850;color:#bb3c20;letter-spacing:-.04em}
+.cp-hero h1{font-size:clamp(32px,4.4vw,56px);margin:0 0 8px}
+.cp-hero .nx-kicker{margin-bottom:10px}
+.cp-tagline{font-size:18px;color:#4b5243;margin:0 0 14px}
+.cp-grid{display:grid;grid-template-columns:1fr 320px;gap:44px;align-items:start}
+.cp-grid article h2{font-size:26px;margin:28px 0 12px}
+.cp-grid article h2:first-child{margin-top:0}
+.cp-grid article p{font-size:16.5px;line-height:1.75;color:#3c4134}
+.cp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cp-chips span{border:1px solid #c9cfbd;background:#fffef9;border-radius:999px;padding:7px 14px;font-size:14px}
+.cp-jobs{display:grid;gap:10px}
+.cp-job{display:flex;justify-content:space-between;gap:16px;align-items:center;background:#fffef9;border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:transform .15s,box-shadow .15s}
+.cp-job:hover{transform:translateY(-2px);box-shadow:0 10px 24px #2e33241a}
+.cp-job h3{margin:0 0 4px;font-size:19px}
+.cp-job p{margin:0!important;font-size:14px!important;color:var(--muted)!important}
+.cp-job-side{text-align:right;display:flex;flex-direction:column;gap:3px}
+.cp-job-side small{color:var(--muted);font-size:12.5px}
+.cp-empty{background:#fffef9;border:1px dashed #c9cfbd;border-radius:14px;padding:22px}
+.cp-side{background:#fffef9;border:1px solid var(--line);border-radius:14px;padding:22px;position:sticky;top:20px}
+.cp-side h2{font-size:19px;margin:0 0 10px}
+.cp-side dl{margin:0 0 10px}
+.cp-side dl>div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #eceee6;font-size:14px}
+.cp-side dt{color:var(--muted)}.cp-side dd{margin:0;font-weight:600}
+@media(max-width:900px){.cp-grid{grid-template-columns:1fr}.cp-side{position:static}.cp-hero{grid-template-columns:72px 1fr}.cp-hero>.nx-btn{grid-column:1/-1}.cp-logo{width:72px;height:72px}}
+@media(max-width:600px){.cp-job{flex-direction:column;align-items:flex-start}.cp-job-side{text-align:left}}

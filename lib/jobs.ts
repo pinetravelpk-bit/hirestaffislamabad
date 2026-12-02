@@ -4,7 +4,7 @@ import batches from '../data/batches';
 import {getDb} from './db';
 import {normalizeJob,type Job,type JobRecord,type JobSummary} from '../app/job-board/model';
 
-export type Employer={name:string;sameAs:string;logo:string;streetAddress:string;addressLocality?:string;postalCode?:string;applyUrl:string};
+export type Employer={name:string;sameAs:string;logo:string;streetAddress:string;addressLocality?:string;postalCode?:string;applyUrl:string;industry?:string;type?:string;tagline?:string;city?:string;area?:string;about?:string[];services?:string[]};
 export type Address={streetAddress:string;addressLocality:string;addressRegion:string;postalCode:string};
 export type Stored={id:string;publishedAt?:string;closed?:boolean;employer?:string;education?:string;remoteCountry?:string;address?:Partial<Address>;job:Partial<Job>};
 export type JobDetail=JobRecord&{employer:Employer|null;employerKey:string;education:string;address:Address;remoteCountry:string;adminStatus:string;source:string;submitter:string};
@@ -13,7 +13,7 @@ const PK=5*3600000;
 export const expired=(d:string)=>!!d&&Date.parse(d+'T23:59:59Z')-PK<Date.now();
 
 // One-time import of the bundled vacancies and employers into the database.
-type Batch={name:string;employers?:Record<string,unknown>;jobs?:Stored[]};
+type Batch={name:string;employers?:Record<string,unknown>;employerProfiles?:Record<string,Record<string,unknown>>;jobs?:Stored[]};
 let ready=false;
 // Imports the bundled vacancies once, then each new batch in data/batches once (tracked in meta).
 export function ensureSeeded(){
@@ -31,6 +31,8 @@ export function ensureSeeded(){
   for(const b of batches as Batch[]){
     const key='batch:'+b.name;if(db.prepare('SELECT 1 FROM meta WHERE key=?').get(key))continue;
     for(const [k,v] of Object.entries(b.employers||{}))ie.run(k,JSON.stringify(v),now);
+    // profile fields fill in what an employer does not have yet; admin edits are kept
+    for(const [k,v] of Object.entries(b.employerProfiles||{})){const cur=db.prepare('SELECT data FROM employers WHERE key=?').get(k) as {data:string}|undefined;const base=cur?JSON.parse(cur.data):{};const merged={...v,...Object.fromEntries(Object.entries(base).filter(([,x])=>x!==''&&x!=null))};db.prepare('INSERT INTO employers(key,data,updated) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET data=excluded.data,updated=excluded.updated').run(k,JSON.stringify(merged),now)}
     addJobs(b.jobs||[],'batch');
     db.prepare('INSERT INTO meta(key,value) VALUES(?,?)').run(key,now);
   }

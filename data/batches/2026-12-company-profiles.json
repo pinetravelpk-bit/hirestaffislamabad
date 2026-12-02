@@ -1,0 +1,237 @@
+{
+ "name": "2026-12-company-profiles",
+ "employerProfiles": {
+  "shifa": {
+   "name": "Shifa International Hospitals Ltd.",
+   "industry": "Hospital & healthcare",
+   "type": "Hospital",
+   "tagline": "JCI-accredited multi-specialty hospital in H-8, Islamabad",
+   "city": "Islamabad",
+   "area": "H-8/4",
+   "streetAddress": "Pitras Bukhari Road, Sector H-8/4",
+   "addressLocality": "Islamabad",
+   "postalCode": "44000",
+   "about": [
+    "Shifa International Hospitals Ltd. runs Shifa International Hospital on Pitras Bukhari Road in Sector H-8/4, Islamabad — one of the best-known private tertiary-care hospitals in the twin cities. The hospital was accredited by Joint Commission International (JCI) in 2017 and re-accredited in 2020.",
+    "It offers inpatient and outpatient care across a wide range of medical and surgical specialties, with diagnostics, emergency and critical-care services. For job seekers, Shifa is a major employer of physicians, medical officers, nurses, allied health professionals, and administrative and engineering staff."
+   ],
+   "services": [
+    "Emergency & critical care",
+    "Medical & surgical specialties",
+    "Diagnostics & laboratory",
+    "Nursing services",
+    "Allied health",
+    "Hospital administration & engineering"
+   ]
+  },
+  "maroof": {
+   "name": "Maroof International Hospital",
+   "industry": "Hospital & healthcare",
+   "type": "Hospital",
+   "tagline": "24/7 multi-specialty hospital in F-10 Markaz, Islamabad",
+   "city": "Islamabad",
+   "area": "F-10 Markaz",
+   "streetAddress": "10th Avenue, F-10 Markaz",
+   "addressLocality": "Islamabad",
+   "postalCode": "44000",
+   "sameAs": "",
+   "logo": "",
+   "about": [
+    "Maroof International Hospital is a private multi-specialty hospital on 10th Avenue in F-10 Markaz, Islamabad, providing round-the-clock care. Its specialists cover areas including anaesthesiology, cardiology and cardiac surgery, neurosurgery and dental care, among others.",
+    "Hospitals like Maroof regularly need doctors, nurses, technicians, front-desk and support staff. Vacancies appear here when they are open; you can also build your CV in advance so you are ready to apply."
+   ],
+   "services": [
+    "24/7 emergency",
+    "Cardiology & cardiac surgery",
+    "Neurosurgery",
+    "Anaesthesiology",
+    "Dental care",
+    "Outpatient specialist clinics"
+   ]
+  },
+  "alimedical": {
+   "name": "Ali Medical Centre",
+   "industry": "Hospital & healthcare",
+   "type": "Hospital",
+   "tagline": "Multi-specialty hospital on Kohistan Road, F-8 Markaz, Islamabad",
+   "city": "Islamabad",
+   "area": "F-8 Markaz",
+   "streetAddress": "Kohistan Road, F-8 Markaz",
+   "addressLocality": "Islamabad",
+   "postalCode": "44000",
+   "sameAs": "",
+   "logo": "",
+   "about": [
+    "Ali Medical Centre (AMC) is a multi-specialty hospital located on Kohistan Road in F-8 Markaz, Islamabad. Its services include kidney transplants, cochlear implants, executive health packages and Sunday clinics, alongside a range of specialist departments.",
+    "As a busy central-Islamabad hospital, Ali Medical Centre employs doctors, nurses, allied health professionals and administrative staff. Open vacancies are listed below when available."
+   ],
+   "services": [
+    "Kidney transplants",
+    "Cochlear implants",
+    "Executive health packages",
+    "Sunday clinics",
+    "Specialist outpatient clinics",
+    "Dental care"
+   ]
+  },
+  "hirestaff": {
+   "industry": "Staffing & recruitment",
+   "tagline": "Staffing and recruitment agency for Islamabad & Rawalpindi",
+   "city": "Rawalpindi",
+   "area": "Chaklala Scheme 3",
+   "about": [
+    "HireStaff.pk is a staffing and recruitment agency serving Islamabad and Rawalpindi. It provides domestic, corporate and HR staff — screened and placed quickly — for homes, businesses, hospitals and clinics.",
+    "Its services include domestic staffing, nursing and home care, corporate recruitment and HR outsourcing. HireStaff.pk is the parent company of Hirestaff Islamabad."
+   ],
+   "services": [
+    "Domestic staff",
+    "Nursing & home care",
+    "Corporate recruitment",
+    "HR outsourcing",
+    "Payroll management",
+    "Managed / third-party staff"
+   ]
+  },
+  "hirestaffisb": {
+   "industry": "Staffing & recruitment",
+   "tagline": "Domestic, office and technical staff for homes and businesses",
+   "city": "Rawalpindi",
+   "area": "Chandni Chowk",
+   "about": [
+    "Hire Staff Islamabad finds domestic, office and technical staff for homes and businesses in Islamabad and Rawalpindi. Employers share the role, the area and the hours, and the team puts forward people who fit that routine.",
+    "Roles range from cooks, maids, drivers and caregivers to receptionists, accountants, IT support, technicians, warehouse staff, hotel and restaurant staff and security guards."
+   ],
+   "services": [
+    "Household staff",
+    "Elderly & patient care",
+    "Office & admin staff",
+    "Technical trades",
+    "Warehouse & factory staff",
+    "Security & watchmen"
+   ]
+  },
+  "estaff": {
+   "industry": "Staffing & recruitment",
+   "tagline": "Staffing and recruitment for homes and businesses across Pakistan",
+   "city": "Rawalpindi",
+   "area": "Chandni Chowk",
+   "about": [
+    "estaff.pk is a staffing and recruitment service for homes and businesses across Pakistan, with its strongest focus on Islamabad and Rawalpindi.",
+    "It helps families hire cooks, drivers, maids, nannies and care attendants, and helps businesses with office recruitment, HR outsourcing, payroll management and remote staff."
+   ],
+   "services": [
+    "Domestic staffing",
+    "Corporate recruitment",
+    "HR outsourcing",
+    "Payroll management",
+    "Remote staff",
+    "Bulk hiring"
+   ]
+  },
+  "rxdirect": {
+   "industry": "Domestic staffing",
+   "tagline": "Registered domestic staffing agency in Pakistan",
+   "city": "Rawalpindi",
+   "area": "Chandni Chowk",
+   "about": [
+    "RX Direct (SMC-Private) Limited is a registered domestic staffing agency that finds, checks and places household and office workers with families and businesses in cities across Pakistan.",
+    "Roles include cooks, chefs, maids, nannies, domestic couples, personal attendants, home nurses, caretakers, drivers, security guards, office boys and skilled trades."
+   ],
+   "services": [
+    "Cooks & chefs",
+    "Maids & helpers",
+    "Nannies & babysitters",
+    "Home nurses & caretakers",
+    "Drivers & security",
+    "Electricians, plumbers & carpenters"
+   ]
+  },
+  "pinetravels": {
+   "industry": "Travel & tourism",
+   "tagline": "Rawalpindi tour operator for Northern Pakistan since 2013",
+   "city": "Rawalpindi",
+   "area": "",
+   "about": [
+    "Pine Travel is a Rawalpindi-based tour operator that has run trips into Northern Pakistan since 2013. It handles the whole journey in one place — the tour, hotels, vehicles and local guides.",
+    "Popular destinations include Hunza, Skardu, Fairy Meadows and Naran, along with honeymoon trips, group departures, corporate events and destination weddings."
+   ],
+   "services": [
+    "Tours & packages",
+    "Hotels & guest houses",
+    "Rent a car & 4x4 jeeps",
+    "Local guides",
+    "Corporate events",
+    "Destination weddings"
+   ]
+  },
+  "visitpk": {
+   "industry": "Travel & tourism",
+   "tagline": "Compare Pakistan tour operators, transport and hotels",
+   "city": "Pakistan",
+   "area": "",
+   "about": [
+    "VisitPK is a platform that connects travellers with real tour operators, transport providers, ticketing agencies and hotels across Pakistan.",
+    "Travellers compare providers and contact them directly, while travel businesses use VisitPK to reach new customers."
+   ],
+   "services": [
+    "Tour operators",
+    "Transport & car rental",
+    "Air ticketing",
+    "Hotels & accommodation"
+   ]
+  },
+  "availjob": {
+   "industry": "Online job board",
+   "tagline": "International job board with domestic staffing roles",
+   "city": "Remote",
+   "area": "",
+   "about": [
+    "AvailJob is an online job board where people search jobs by city, region or remote work across the USA, Canada, the UK, Germany, Australia, the UAE, Switzerland and India.",
+    "Alongside professional roles, AvailJob lists domestic staffing jobs such as cooks, nannies, housekeepers, caregivers, nurses, drivers and tutors."
+   ],
+   "services": [
+    "Job search",
+    "Remote jobs",
+    "Domestic staffing roles",
+    "International listings"
+   ]
+  },
+  "seosyed": {
+   "industry": "Digital marketing agency",
+   "tagline": "SEO, AEO and digital growth agency",
+   "city": "Remote",
+   "area": "",
+   "about": [
+    "SEO Syed is a full-service digital growth agency working mainly with businesses in the United States.",
+    "Its team covers search engine optimization, Answer Engine Optimization (AEO), paid advertising, web development, creative and marketplace growth."
+   ],
+   "services": [
+    "SEO",
+    "Answer Engine Optimization",
+    "Paid advertising",
+    "Web development",
+    "Creative & design",
+    "Marketplace growth"
+   ]
+  },
+  "inventiveclicks": {
+   "industry": "Digital marketing agency",
+   "tagline": "Creative and performance digital agency",
+   "city": "Remote",
+   "area": "",
+   "about": [
+    "Inventive Clicks is a creative and performance digital agency serving businesses in Pakistan and the United States.",
+    "It plans and delivers SEO, paid advertising, social media, e-commerce marketing, web development, branding, content and remote staffing."
+   ],
+   "services": [
+    "Digital marketing",
+    "SEO & PPC",
+    "Social media",
+    "Web development",
+    "Branding",
+    "Remote staffing"
+   ]
+  }
+ },
+ "jobs": []
+}

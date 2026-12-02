@@ -35,7 +35,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
     <main className="nx-container vc-main">
       <nav className="vc-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/find-jobs/">Find jobs</a> / <span aria-current="page">{j.title}</span></nav>
       <div className="vc-head">
-        <div><p className="nx-kicker">{j.sector.toUpperCase()} · {j.city.toUpperCase()}</p><h1>{j.title}</h1><p className="vc-company">{r.employer?.sameAs?<a href={r.employer.sameAs} rel="noopener">{j.companyName}</a>:j.companyName} · {place}</p>
+        <div><p className="nx-kicker">{j.sector.toUpperCase()} · {j.city.toUpperCase()}</p><h1>{j.title}</h1><p className="vc-company">{r.employer?.about?.length?<a href={'/companies/'+r.employerKey+'/'}>{j.companyName}</a>:j.companyName} · {place}</p>
           <div className="hb-wrap"><Tag tone="lime">{j.type}</Tag><Tag>{j.mode}</Tag><Tag>{j.vacancies} opening{j.vacancies==='1'?'':'s'}</Tag></div></div>
         {open?<a className="nx-btn nx-dark" href="#apply">Apply now <Icon name="proof"/></a>:<span className="vc-closed">Applications closed</span>}
       </div>
