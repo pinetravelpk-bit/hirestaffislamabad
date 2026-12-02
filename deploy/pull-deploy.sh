@@ -17,15 +17,17 @@ flock -n 9 || { echo "Deploy already running"; exit 0; }
 
 if [ "${1:-}" = "--install" ]; then
   touch "$ENV_FILE"
-  ( crontab -l 2>/dev/null | grep -v pull-deploy.sh; echo "*/5 * * * * bash $REPO_DIR/deploy/pull-deploy.sh >> $LOG 2>&1" ) | crontab -
-  echo "Auto-deploy installed (every 5 minutes). Log: $LOG"
+  ( crontab -l 2>/dev/null | grep -v pull-deploy.sh; echo "* * * * * bash $REPO_DIR/deploy/pull-deploy.sh >> $LOG 2>&1" ) | crontab -
+  echo "Auto-deploy installed (checks every minute). Log: $LOG"
 fi
 
 cd "$REPO_DIR"
 git fetch -q origin main
 NEW=$(git rev-parse origin/main)
 CUR=$(cat "$APP_DIR/current/.release" 2>/dev/null || true)
-if [ "$NEW" = "$CUR" ] && [ "${1:-}" != "--force" ] && [ "${1:-}" != "--install" ]; then exit 0; fi
+REQ="$APP_DIR/data/deploy.request"
+FORCE=""; if [ -f "$REQ" ]; then rm -f "$REQ"; FORCE=1; echo "[$(date)] Deploy requested via /api/deploy"; fi
+if [ "$NEW" = "$CUR" ] && [ -z "$FORCE" ] && [ "${1:-}" != "--force" ] && [ "${1:-}" != "--install" ]; then exit 0; fi
 # Rebuild when the env file changed too
 echo "[$(date)] Deploying ${NEW:0:7}"
 git checkout -q -B main origin/main
