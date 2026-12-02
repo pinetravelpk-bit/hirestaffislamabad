@@ -1,0 +1,191 @@
+{
+ "name": "2026-12-shifa",
+ "employers": {
+  "shifa": {
+   "name": "Shifa International Hospitals Ltd.",
+   "sameAs": "",
+   "logo": "",
+   "streetAddress": "Pitras Bukhari Road, Sector H-8/4",
+   "addressLocality": "Islamabad",
+   "postalCode": "44000",
+   "applyUrl": ""
+  }
+ },
+ "jobs": [
+  {
+   "id": "shifa-physicians-islamabad",
+   "publishedAt": "2026-12-02",
+   "employer": "shifa",
+   "education": "Postgraduate qualification (FCPS, MCPS, MRCP or equivalent) with valid PMDC registration",
+   "address": {
+    "streetAddress": "Pitras Bukhari Road, Sector H-8/4",
+    "addressLocality": "Islamabad",
+    "addressRegion": "Islamabad Capital Territory",
+    "postalCode": "44000"
+   },
+   "remoteCountry": "PK",
+   "job": {
+    "title": "Physicians",
+    "companyName": "Shifa International Hospitals Ltd.",
+    "sector": "Healthcare",
+    "city": "Islamabad",
+    "area": "H-8/4",
+    "type": "Full-time",
+    "mode": "On-site",
+    "salaryMin": "75000",
+    "salaryMax": "",
+    "currency": "PKR",
+    "payPeriod": "month",
+    "vacancies": "30",
+    "experience": "Relevant post-qualification clinical experience",
+    "description": "Shifa International Hospitals Ltd., Islamabad is hiring for 30 positions in this category. Applications are collected by Hirestaff Islamabad as recruitment partner; shortlisted candidates are contacted for the hospital’s selection process.\n\nPhysicians are needed across clinical departments to diagnose and manage patients in outpatient clinics, wards and emergency settings, working with multidisciplinary teams to deliver safe, evidence-based care.\n\nKey responsibilities:\n• Assess, diagnose and treat patients in OPD, wards and emergency\n• Plan investigations and treatment in line with hospital protocols\n• Lead ward rounds and supervise junior doctors\n• Maintain accurate medical records and discharge summaries\n• Counsel patients and families and coordinate referrals\n• Take part in clinical audits, teaching and on-call rosters\n\nOpenings: 30.\nStarting salary: PKR 75,000 per month.\nLocation: Shifa International Hospital, Pitras Bukhari Road, H-8/4, Islamabad.\nEducation: Postgraduate qualification (FCPS, MCPS, MRCP or equivalent) with valid PMDC registration.\nExperience: Relevant post-qualification clinical experience.\n\nHow to apply: use the application form on this page and attach your CV. Applying is free — never pay anyone to apply for a job.",
+    "requirements": "• MBBS with postgraduate qualification in the relevant specialty\n• Valid PMDC registration\n• Strong clinical judgement and communication skills\n• Commitment to patient safety and teamwork",
+    "benefits": "",
+    "applyMethod": "url",
+    "applyUrl": "",
+    "applyEmail": "",
+    "deadline": "2026-12-31"
+   }
+  },
+  {
+   "id": "shifa-nursing-islamabad",
+   "publishedAt": "2026-12-02",
+   "employer": "shifa",
+   "education": "BSc Nursing or Diploma in General Nursing with valid PNMC registration",
+   "address": {
+    "streetAddress": "Pitras Bukhari Road, Sector H-8/4",
+    "addressLocality": "Islamabad",
+    "addressRegion": "Islamabad Capital Territory",
+    "postalCode": "44000"
+   },
+   "remoteCountry": "PK",
+   "job": {
+    "title": "Nurses (Nursing)",
+    "companyName": "Shifa International Hospitals Ltd.",
+    "sector": "Healthcare",
+    "city": "Islamabad",
+    "area": "H-8/4",
+    "type": "Full-time",
+    "mode": "On-site",
+    "salaryMin": "75000",
+    "salaryMax": "",
+    "currency": "PKR",
+    "payPeriod": "month",
+    "vacancies": "30",
+    "experience": "Fresh and experienced nurses may apply",
+    "description": "Shifa International Hospitals Ltd., Islamabad is hiring for 30 positions in this category. Applications are collected by Hirestaff Islamabad as recruitment partner; shortlisted candidates are contacted for the hospital’s selection process.\n\nRegistered nurses are needed for wards, critical care, operation theatres, emergency and outpatient areas to provide high-quality, compassionate nursing care.\n\nKey responsibilities:\n• Provide direct nursing care according to the care plan\n• Administer medicines and IV therapy safely\n• Monitor patients and document observations accurately\n• Follow infection-control and patient-safety standards\n• Educate patients and families on care and discharge\n• Work rotating shifts as per the nursing roster\n\nOpenings: 30.\nStarting salary: PKR 75,000 per month.\nLocation: Shifa International Hospital, Pitras Bukhari Road, H-8/4, Islamabad.\nEducation: BSc Nursing or Diploma in General Nursing with valid PNMC registration.\nExperience: Fresh and experienced nurses may apply.\n\nHow to apply: use the application form on this page and attach your CV. Applying is free — never pay anyone to apply for a job.",
+    "requirements": "• BSc Nursing / Post-RN BSc or Diploma in General Nursing\n• Valid PNMC registration\n• Good clinical skills and documentation\n• Willingness to work rotating shifts",
+    "benefits": "",
+    "applyMethod": "url",
+    "applyUrl": "",
+    "applyEmail": "",
+    "deadline": "2026-12-31"
+   }
+  },
+  {
+   "id": "shifa-allied-health-islamabad",
+   "publishedAt": "2026-12-02",
+   "employer": "shifa",
+   "education": "Relevant degree or diploma (e.g. BS Medical Lab Technology, Radiology, Physiotherapy, Pharmacy, Anaesthesia or OT Technology) with registration where applicable",
+   "address": {
+    "streetAddress": "Pitras Bukhari Road, Sector H-8/4",
+    "addressLocality": "Islamabad",
+    "addressRegion": "Islamabad Capital Territory",
+    "postalCode": "44000"
+   },
+   "remoteCountry": "PK",
+   "job": {
+    "title": "Allied Health Professionals",
+    "companyName": "Shifa International Hospitals Ltd.",
+    "sector": "Healthcare",
+    "city": "Islamabad",
+    "area": "H-8/4",
+    "type": "Full-time",
+    "mode": "On-site",
+    "salaryMin": "75000",
+    "salaryMax": "",
+    "currency": "PKR",
+    "payPeriod": "month",
+    "vacancies": "30",
+    "experience": "Fresh and experienced candidates may apply",
+    "description": "Shifa International Hospitals Ltd., Islamabad is hiring for 30 positions in this category. Applications are collected by Hirestaff Islamabad as recruitment partner; shortlisted candidates are contacted for the hospital’s selection process.\n\nAllied health professionals are needed to support diagnosis and treatment across laboratory, imaging, rehabilitation, pharmacy, anaesthesia and operation theatre services.\n\nKey responsibilities:\n• Perform diagnostic, therapeutic or technical procedures in your discipline\n• Operate and care for clinical equipment safely\n• Maintain accurate records and quality-control logs\n• Follow infection-control, safety and quality standards\n• Coordinate with doctors and nurses for timely patient care\n\nOpenings: 30.\nStarting salary: PKR 75,000 per month.\nLocation: Shifa International Hospital, Pitras Bukhari Road, H-8/4, Islamabad.\nEducation: Relevant degree or diploma (e.g. BS Medical Lab Technology, Radiology, Physiotherapy, Pharmacy, Anaesthesia or OT Technology) with registration where applicable.\nExperience: Fresh and experienced candidates may apply.\n\nHow to apply: use the application form on this page and attach your CV. Applying is free — never pay anyone to apply for a job.",
+    "requirements": "• Degree or diploma in the relevant allied health discipline\n• Registration with the relevant council where required\n• Attention to detail and accuracy\n• Team player comfortable with shift duties",
+    "benefits": "",
+    "applyMethod": "url",
+    "applyUrl": "",
+    "applyEmail": "",
+    "deadline": "2026-12-31"
+   }
+  },
+  {
+   "id": "shifa-medical-officers-islamabad",
+   "publishedAt": "2026-12-02",
+   "employer": "shifa",
+   "education": "MBBS with valid PMDC registration; house job completed",
+   "address": {
+    "streetAddress": "Pitras Bukhari Road, Sector H-8/4",
+    "addressLocality": "Islamabad",
+    "addressRegion": "Islamabad Capital Territory",
+    "postalCode": "44000"
+   },
+   "remoteCountry": "PK",
+   "job": {
+    "title": "Medical Officer / Senior Medical Officer",
+    "companyName": "Shifa International Hospitals Ltd.",
+    "sector": "Healthcare",
+    "city": "Islamabad",
+    "area": "H-8/4",
+    "type": "Full-time",
+    "mode": "On-site",
+    "salaryMin": "75000",
+    "salaryMax": "",
+    "currency": "PKR",
+    "payPeriod": "month",
+    "vacancies": "30",
+    "experience": "House job for Medical Officer; relevant clinical experience for Senior Medical Officer",
+    "description": "Shifa International Hospitals Ltd., Islamabad is hiring for 30 positions in this category. Applications are collected by Hirestaff Islamabad as recruitment partner; shortlisted candidates are contacted for the hospital’s selection process.\n\nMedical Officers and Senior Medical Officers are needed for wards, emergency and specialty departments to provide day-to-day medical care under consultant supervision.\n\nKey responsibilities:\n• Admit, examine and manage patients under consultant supervision\n• Respond to emergencies and stabilise patients\n• Write clear notes, orders and discharge summaries\n• Communicate with patients, families and nursing teams\n• Participate in on-call duties and departmental teaching\n\nOpenings: 30.\nStarting salary: PKR 75,000 per month.\nLocation: Shifa International Hospital, Pitras Bukhari Road, H-8/4, Islamabad.\nEducation: MBBS with valid PMDC registration; house job completed.\nExperience: House job for Medical Officer; relevant clinical experience for Senior Medical Officer.\n\nHow to apply: use the application form on this page and attach your CV. Applying is free — never pay anyone to apply for a job.",
+    "requirements": "• MBBS from a recognised institution\n• Valid PMDC registration and completed house job\n• Sound clinical knowledge and decision making\n• Availability for rotating and on-call duties",
+    "benefits": "",
+    "applyMethod": "url",
+    "applyUrl": "",
+    "applyEmail": "",
+    "deadline": "2026-12-31"
+   }
+  },
+  {
+   "id": "shifa-administration-engineering-islamabad",
+   "publishedAt": "2026-12-02",
+   "employer": "shifa",
+   "education": "Bachelor’s degree, DAE or diploma relevant to the role (administration, HR, finance, IT, biomedical, electrical or mechanical engineering)",
+   "address": {
+    "streetAddress": "Pitras Bukhari Road, Sector H-8/4",
+    "addressLocality": "Islamabad",
+    "addressRegion": "Islamabad Capital Territory",
+    "postalCode": "44000"
+   },
+   "remoteCountry": "PK",
+   "job": {
+    "title": "Administration & Engineering Staff",
+    "companyName": "Shifa International Hospitals Ltd.",
+    "sector": "Skilled & technical",
+    "city": "Islamabad",
+    "area": "H-8/4",
+    "type": "Full-time",
+    "mode": "On-site",
+    "salaryMin": "75000",
+    "salaryMax": "",
+    "currency": "PKR",
+    "payPeriod": "month",
+    "vacancies": "30",
+    "experience": "Relevant experience preferred; fresh graduates may apply for junior roles",
+    "description": "Shifa International Hospitals Ltd., Islamabad is hiring for 30 positions in this category. Applications are collected by Hirestaff Islamabad as recruitment partner; shortlisted candidates are contacted for the hospital’s selection process.\n\nAdministration and engineering staff are needed to keep hospital services running smoothly, including administration, front office, HR, finance, IT, biomedical, electrical and mechanical maintenance.\n\nKey responsibilities:\n• Support hospital departments with administrative, HR, finance or IT tasks\n• Maintain biomedical, electrical, HVAC or mechanical systems (engineering roles)\n• Handle front-office and patient-service coordination\n• Keep records, schedules and maintenance logs\n• Follow hospital policies, safety and quality standards\n\nOpenings: 30.\nStarting salary: PKR 75,000 per month.\nLocation: Shifa International Hospital, Pitras Bukhari Road, H-8/4, Islamabad.\nEducation: Bachelor’s degree, DAE or diploma relevant to the role (administration, HR, finance, IT, biomedical, electrical or mechanical engineering).\nExperience: Relevant experience preferred; fresh graduates may apply for junior roles.\n\nHow to apply: use the application form on this page and attach your CV. Applying is free — never pay anyone to apply for a job.",
+    "requirements": "• Relevant degree, DAE or diploma for the role applied\n• Good computer and communication skills\n• Problem-solving attitude and reliability\n• Willingness to work shifts where required",
+    "benefits": "",
+    "applyMethod": "url",
+    "applyUrl": "",
+    "applyEmail": "",
+    "deadline": "2026-12-31"
+   }
+  }
+ ]
+}

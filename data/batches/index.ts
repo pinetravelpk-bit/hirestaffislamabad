@@ -1,0 +1,5 @@
+// New job batches. Each file is imported into the live database once, the first time the
+// site starts after deployment. Add a file here (and to the list) to publish a new batch.
+import shifa2026 from './2026-12-shifa.json';
+const batches=[shifa2026];
+export default batches;

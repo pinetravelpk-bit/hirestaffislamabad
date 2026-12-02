@@ -1,5 +1,6 @@
 import seedJobs from '../data/jobs.json';
 import seedEmployers from '../data/employers.json';
+import batches from '../data/batches';
 import {getDb} from './db';
 import {normalizeJob,type Job,type JobRecord,type JobSummary} from '../app/job-board/model';
 
@@ -12,16 +13,28 @@ const PK=5*3600000;
 export const expired=(d:string)=>!!d&&Date.parse(d+'T23:59:59Z')-PK<Date.now();
 
 // One-time import of the bundled vacancies and employers into the database.
+type Batch={name:string;employers?:Record<string,unknown>;jobs?:Stored[]};
+let ready=false;
+// Imports the bundled vacancies once, then each new batch in data/batches once (tracked in meta).
 export function ensureSeeded(){
   const db=getDb();
-  if(db.prepare("SELECT 1 FROM meta WHERE key='seeded'").get())return db;
+  if(ready)return db;
   const now=new Date().toISOString();
   const ins=db.prepare('INSERT OR IGNORE INTO jobs(id,data,employer,status,source,published_at,created,updated) VALUES(?,?,?,?,?,?,?,?)');
-  for(const j of seedJobs as Stored[]){const {id,closed,publishedAt,employer,...rest}=j;ins.run(id,JSON.stringify(rest),employer||'',closed?'closed':'published','seed',publishedAt||now.slice(0,10),now,now)}
   const ie=db.prepare('INSERT OR IGNORE INTO employers(key,data,updated) VALUES(?,?,?)');
-  for(const [k,v] of Object.entries(seedEmployers))ie.run(k,JSON.stringify(v),now);
-  db.prepare("INSERT INTO meta(key,value) VALUES('seeded',?)").run(now);
-  return db;
+  const addJobs=(list:Stored[],source:string)=>{for(const j of list){const {id,closed,publishedAt,employer,...rest}=j;ins.run(id,JSON.stringify(rest),employer||'',closed?'closed':'published',source,publishedAt||now.slice(0,10),now,now)}};
+  if(!db.prepare("SELECT 1 FROM meta WHERE key='seeded'").get()){
+    addJobs(seedJobs as Stored[],'seed');
+    for(const [k,v] of Object.entries(seedEmployers))ie.run(k,JSON.stringify(v),now);
+    db.prepare("INSERT INTO meta(key,value) VALUES('seeded',?)").run(now);
+  }
+  for(const b of batches as Batch[]){
+    const key='batch:'+b.name;if(db.prepare('SELECT 1 FROM meta WHERE key=?').get(key))continue;
+    for(const [k,v] of Object.entries(b.employers||{}))ie.run(k,JSON.stringify(v),now);
+    addJobs(b.jobs||[],'batch');
+    db.prepare('INSERT INTO meta(key,value) VALUES(?,?)').run(key,now);
+  }
+  ready=true;return db;
 }
 export function employerMap():Record<string,Employer>{
   const rows=ensureSeeded().prepare('SELECT key,data FROM employers').all() as {key:string;data:string}[];
@@ -74,7 +87,7 @@ export function jobPostingSchema(r:JobDetail,url:string){
     directApply:true,url,industry:j.sector,totalJobOpenings:Number(j.vacancies)||1};
   if(j.deadline)s.validThrough=`${j.deadline}T23:59:59+05:00`;
   if(j.mode==='Remote'){s.jobLocationType='TELECOMMUTE';s.applicantLocationRequirements={'@type':'Country',name:r.remoteCountry==='PK'?'Pakistan':r.remoteCountry}}
-  if(j.salaryMin||j.salaryMax){const v:Record<string,unknown>={'@type':'QuantitativeValue',unitText:j.payPeriod.toUpperCase()};if(j.salaryMin&&j.salaryMax&&j.salaryMin!==j.salaryMax){v.minValue=Number(j.salaryMin);v.maxValue=Number(j.salaryMax)}else v.value=Number(j.salaryMin||j.salaryMax);s.baseSalary={'@type':'MonetaryAmount',currency:j.currency,value:v}}
+  if(j.salaryMin||j.salaryMax){const v:Record<string,unknown>={'@type':'QuantitativeValue',unitText:j.payPeriod.toUpperCase()};if(j.salaryMin&&j.salaryMax&&j.salaryMin!==j.salaryMax){v.minValue=Number(j.salaryMin);v.maxValue=Number(j.salaryMax)}else if(j.salaryMin&&!j.salaryMax)v.minValue=Number(j.salaryMin);else v.value=Number(j.salaryMin||j.salaryMax);s.baseSalary={'@type':'MonetaryAmount',currency:j.currency,value:v}}
   if(r.education){const t=r.education.toLowerCase();const cat=/master|postgraduate|mba/.test(t)?'postgraduate degree':/bachelor|bsc|b\.com|bba|degree in|llb/.test(t)?'bachelor degree':/diploma|certified|certificate|training|course|ccna|acca|ca inter/.test(t)?'professional certificate':/matric|intermediate|high school/.test(t)?'high school':'';s.educationRequirements=cat?{'@type':'EducationalOccupationalCredential',credentialCategory:cat,description:r.education}:r.education}
   if(j.experience){const m=j.experience.match(/(\d+)\s*year/i);s.experienceRequirements=m?{'@type':'OccupationalExperienceRequirements',monthsOfExperience:Number(m[1])*12,description:j.experience}:/no experience/i.test(j.experience)?'no requirements':j.experience;if(/no experience/i.test(j.experience))s.experienceInPlaceOfEducation=false}
   return s;
