@@ -29,3 +29,8 @@
 .cp-side dt{color:var(--muted)}.cp-side dd{margin:0;font-weight:600}
 @media(max-width:900px){.cp-grid{grid-template-columns:1fr}.cp-side{position:static}.cp-hero{grid-template-columns:72px 1fr}.cp-hero>.nx-btn{grid-column:1/-1}.cp-logo{width:72px;height:72px}}
 @media(max-width:600px){.cp-job{flex-direction:column;align-items:flex-start}.cp-job-side{text-align:left}}
+
+.cp-upd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.cp-upd-head h2{margin:0!important}
+.cp-upd-head .nx-btn{min-height:40px;padding:8px 14px}
+.cp-grid .up-list{margin-top:12px}

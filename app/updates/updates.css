@@ -1,0 +1,31 @@
+.up-main{padding-block:28px 80px;max-width:860px}
+.up-hero h1{font-size:clamp(34px,5vw,62px);margin:0 0 10px}
+.up-hero p{font-size:17px;color:#4b5243;max-width:640px}
+.up-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 22px}
+.up-bar select{font:inherit;font-size:15px;min-height:44px;border:1px solid #ccd2c1;border-radius:9px;padding:8px 12px;background:#fff}
+.up-list{display:grid;gap:14px}
+.up-card{background:#fffef9;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.up-card header{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.up-avatar{width:42px;height:42px;border-radius:12px;background:#f4dece;color:#8b3e2a;display:grid;place-items:center;font-weight:800;font-size:15px;flex-shrink:0}
+.up-company{font-weight:700;font-size:15px}
+.up-company:hover{text-decoration:underline}
+.up-meta{margin:2px 0 0!important;font-size:13px!important;color:var(--muted)}
+.up-kind{font-weight:700;border-radius:999px;padding:1px 8px;background:#eef0e8;color:#4b5243;font-size:12px}
+.k-hiring{background:#e0e9cf;color:#3d502a}.k-event{background:#e7dff1;color:#534467}.k-achievement{background:#fbefcf;color:#7a5200}.k-announcement{background:#dce9f0;color:#254f75}
+.up-card h3{font-size:21px;margin:4px 0 8px;letter-spacing:-.02em}
+.up-card h3 a:hover{text-decoration:underline}
+.up-card.full h1{font-size:clamp(28px,4vw,44px);margin:6px 0 14px}
+.up-body{font-size:16px!important;line-height:1.7!important;color:#3c4134;margin:0 0 10px!important;white-space:pre-line}
+.up-img{width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin:6px 0 12px}
+.up-foot{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:14px;color:#8b3e2a}
+.up-foot a:hover{text-decoration:underline}
+.up-empty{background:#fffef9;border:1px dashed #c9cfbd;border-radius:14px;padding:22px}
+.up-form{display:grid;gap:4px;background:#fffef9;border:1px solid var(--line);border-radius:16px;padding:24px}
+.up-form .nx-field{margin:6px 0 8px}
+.up-form input,.up-form select,.up-form textarea{font:inherit;font-size:16px;width:100%;min-height:46px;border-radius:8px;border:1px solid #ccd2c1;background:#fff;padding:10px 12px}
+.up-form textarea{min-height:160px;resize:vertical}
+.up-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.up-hp{position:absolute!important;left:-9999px!important}
+.up-err{background:#fde9e2;color:#8a2a12;border-radius:8px;padding:10px 12px}
+.up-ok{background:#e5eed6;color:#2f4419;border-radius:12px;padding:18px}
+@media(max-width:700px){.up-grid{grid-template-columns:1fr}.up-card{padding:16px}}

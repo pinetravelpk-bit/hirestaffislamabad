@@ -13,7 +13,7 @@ const PK=5*3600000;
 export const expired=(d:string)=>!!d&&Date.parse(d+'T23:59:59Z')-PK<Date.now();
 
 // One-time import of the bundled vacancies and employers into the database.
-type Batch={name:string;employers?:Record<string,unknown>;employerProfiles?:Record<string,Record<string,unknown>>;jobs?:Stored[]};
+type Batch={name:string;employers?:Record<string,unknown>;employerProfiles?:Record<string,Record<string,unknown>>;jobs?:Stored[];posts?:{slug:string;employer:string;kind:string;title:string;body:string;link?:string;image?:string;publishedAt?:string}[]};
 let ready=false;
 // Imports the bundled vacancies once, then each new batch in data/batches once (tracked in meta).
 export function ensureSeeded(){
@@ -34,6 +34,7 @@ export function ensureSeeded(){
     // profile fields fill in what an employer does not have yet; admin edits are kept
     for(const [k,v] of Object.entries(b.employerProfiles||{})){const cur=db.prepare('SELECT data FROM employers WHERE key=?').get(k) as {data:string}|undefined;const base=cur?JSON.parse(cur.data):{};const merged={...v,...Object.fromEntries(Object.entries(base).filter(([,x])=>x!==''&&x!=null))};db.prepare('INSERT INTO employers(key,data,updated) VALUES(?,?,?) ON CONFLICT(key) DO UPDATE SET data=excluded.data,updated=excluded.updated').run(k,JSON.stringify(merged),now)}
     addJobs(b.jobs||[],'batch');
+    for(const p of b.posts||[])db.prepare("INSERT OR IGNORE INTO posts(slug,employer,kind,title,body,image,link,status,author,created,published_at) VALUES(?,?,?,?,?,?,?,'published','Hirestaff Islamabad',?,?)").run(p.slug,p.employer,p.kind,p.title,p.body,p.image||'',p.link||'',now,p.publishedAt||now.slice(0,10));
     db.prepare('INSERT INTO meta(key,value) VALUES(?,?)').run(key,now);
   }
   ready=true;return db;

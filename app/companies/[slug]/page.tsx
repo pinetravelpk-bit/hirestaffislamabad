@@ -5,6 +5,9 @@ import {allJobs,employerMap} from '../../../lib/jobs';
 import {salaryLabel,dateText} from '../../job-board/model';
 import {site,abs} from '../../../lib/site';
 import {JsonLd} from '../../../lib/seo';
+import {publishedPosts} from '../../../lib/posts';
+import PostCard from '../../../components/post-card';
+import '../../updates/updates.css';
 import '../../next/next.css';
 import '../../job-board/jobs.css';
 import './company.css';
@@ -33,6 +36,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
   if(e.services?.length)org.knowsAbout=e.services;
   const ld=[org,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:abs('/')},{'@type':'ListItem',position:2,name:'Companies',item:abs('/companies/')},{'@type':'ListItem',position:3,name:e.name,item:url}]},
     ...(jobs.length?[{'@type':'ItemList',name:`Open jobs at ${e.name}`,itemListElement:jobs.map((j,i)=>({'@type':'ListItem',position:i+1,url:abs(`/vacancies/${j.id}/`),name:j.job.title}))}]:[])];
+  const posts=publishedPosts(slug,10);
   const openings=jobs.reduce((n,j)=>n+(Number(j.job.vacancies)||1),0);
   return <div className="nx hb-app cp">
     <JsonLd data={ld}/>
@@ -52,6 +56,8 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
           <h2 id="jobs">Open jobs at {e.name}</h2>
           {jobs.length?<div className="cp-jobs">{jobs.map(j=><a key={j.id} href={`/vacancies/${j.id}/`} className="cp-job"><div><h3>{j.job.title}</h3><p>{j.job.type} · {j.job.mode==='Remote'?'Remote':j.job.city}{Number(j.job.vacancies)>1?` · ${j.job.vacancies} openings`:''}</p></div><div className="cp-job-side"><strong>{salaryLabel(j.job)}</strong><small>Apply by {dateText(j.job.deadline)}</small></div></a>)}</div>
           :<div className="cp-empty"><p>No open vacancies right now. New jobs appear here as soon as they are posted.</p><div className="hb-wrap"><a className="nx-btn nx-dark" href="/find-jobs/">Browse all jobs</a><a className="nx-btn nx-outline" href="/cv/">Get your CV ready</a></div></div>}
+          <div className="cp-upd-head"><h2 id="updates">Latest updates</h2><a className="nx-btn nx-outline" href={`/updates/new/?company=${slug}`}>Share an update</a></div>
+          {posts.length?<div className="up-list">{posts.map(p=><PostCard key={p.id} p={p} showCompany={false}/>)}</div>:<div className="cp-empty"><p>No updates from {e.name} yet. Works here? Share hiring news, events or achievements.</p></div>}
         </article>
         <aside className="cp-side"><h2>At a glance</h2><dl>
           <div><dt>Industry</dt><dd>{e.industry||'—'}</dd></div>

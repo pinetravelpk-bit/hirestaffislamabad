@@ -13,7 +13,7 @@ async function api(path:string,body?:object){
 const fmt=(d:string,t=false)=>d?new Date(d).toLocaleString('en-GB',t?{dateStyle:'medium',timeStyle:'short'}:{dateStyle:'medium'}):'—';
 const wa=(p:string)=>'https://wa.me/'+p.replace(/\D/g,'').replace(/^0/,'92');
 const APP_ST=['new','shortlisted','interview','rejected','hired'];
-const I:Record<string,string>={dashboard:'M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z',apps:'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4',jobs:'M20 7H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1ZM16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2',requests:'M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',employers:'M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1M9 17h1m4 0h1',users:'M17 20h5v-2a4 4 0 0 0-5-3.9M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.9M7 20H2v-2a4 4 0 0 1 5-3.9M7 20v-2c0-.7.1-1.3.4-1.9m0 0a5 5 0 0 1 9.2 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',ext:'M14 3h7v7M10 14 21 3M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5',out:'M17 16l4-4-4-4M21 12H9M13 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8',plus:'M12 5v14M5 12h14',menu:'M4 6h16M4 12h16M4 18h16',x:'M6 6l12 12M18 6 6 18'};
+const I:Record<string,string>={dashboard:'M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z',apps:'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4',jobs:'M20 7H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1ZM16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2',requests:'M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',employers:'M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1M9 17h1m4 0h1',users:'M17 20h5v-2a4 4 0 0 0-5-3.9M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.9M7 20H2v-2a4 4 0 0 1 5-3.9M7 20v-2c0-.7.1-1.3.4-1.9m0 0a5 5 0 0 1 9.2 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',ext:'M14 3h7v7M10 14 21 3M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5',out:'M17 16l4-4-4-4M21 12H9M13 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8',plus:'M12 5v14M5 12h14',menu:'M4 6h16M4 12h16M4 18h16',updates:'M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10l6 6v8a2 2 0 0 1-2 2ZM7 9h5M7 13h10M7 17h10',x:'M6 6l12 12M18 6 6 18'};
 const Ico=({n}:{n:string})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={I[n]}/></svg>;
 const Badge=({s}:{s:string})=><span className={'ad-badge s-'+s}>{s}</span>;
 function Modal({title,onClose,children,wide=false}:{title:string;onClose:()=>void;children:React.ReactNode;wide?:boolean}){
@@ -172,12 +172,39 @@ function Users(){
   </>;
 }
 
+
+/* ---------- company updates ---------- */
+function Updates({onChange}:{onChange:()=>void}){
+  const [d,setD]=useState<Any|null>(null),[tab,setTab]=useState('pending'),[edit,setEdit]=useState<Any|null|undefined>(undefined),[err,setErr]=useState('');
+  const load=useCallback(()=>{api('updates').then(setD).catch(e=>setErr(e.message))},[]);useEffect(load,[load]);
+  const act=async(body:object,c='')=>{if(c&&!confirm(c))return;try{await api('updates',body);load();onChange()}catch(e){setErr((e as Error).message)}};
+  const list=(d?.posts||[]).filter((p:Any)=>p.status===tab);
+  const count=(s:string)=>(d?.posts||[]).filter((p:Any)=>p.status===s).length;
+  return <>
+    <div className="ad-toolbar"><div className="ad-tabs">{['pending','published','rejected'].map(t=><button key={t} className={tab===t?'on':''} onClick={()=>setTab(t)}>{t}<b>{count(t)}</b></button>)}</div><span style={{flex:1}}/><button className="ad-btn primary" onClick={()=>setEdit(null)}><Ico n="plus"/>New update</button></div>
+    {!d?<p className="ad-muted">Loading…</p>:!list.length?<div className="ad-empty">{tab==='pending'?'No updates waiting for review.':'Nothing here.'}</div>:<div className="ad-req">{list.map((p:Any)=><article key={p.id} className="ad-panel">
+      <div className="ad-row-head"><div><h3>{p.title}</h3><p className="ad-muted">{p.companyName} · {p.kind} · {fmt(p.created,true)}</p></div><Badge s={p.status==='pending'?'pending':p.status==='published'?'published':'rejected'}/></div>
+      {p.author?.phone&&<p className="ad-contact">👤 <b>{p.author.name}</b>{p.author.role&&' · '+p.author.role} · <a href={'tel:'+p.author.phone}>{p.author.phone}</a> · <a href={wa(p.author.phone)} target="_blank" rel="noopener">WhatsApp</a>{p.author.email&&<> · <a href={'mailto:'+p.author.email}>{p.author.email}</a></>}</p>}
+      <details><summary>Read update</summary><p className="pre">{p.body}</p>{p.image&&<p className="ad-muted">Image: {p.image}</p>}{p.link&&<p className="ad-muted">Link: {p.link}</p>}</details>
+      <div className="ad-actions">{p.status!=='published'&&<button className="ad-btn primary" onClick={()=>act({action:'status',id:p.id,status:'published'})}>Approve & publish</button>}{p.status==='published'&&<a className="ad-btn" href={'/updates/'+p.slug+'/'} target="_blank">View</a>}<button className="ad-btn" onClick={()=>setEdit(p)}>Edit</button>{p.status!=='rejected'&&<button className="ad-btn danger" onClick={()=>act({action:'status',id:p.id,status:'rejected'})}>{p.status==='published'?'Unpublish':'Reject'}</button>}<button className="ad-btn danger" onClick={()=>act({action:'delete',id:p.id},'Delete this update permanently?')}>Delete</button></div>
+    </article>)}</div>}
+    {err&&<p className="ad-err">{err}</p>}
+    {edit!==undefined&&<Modal title={edit?'Edit update':'New update'} onClose={()=>setEdit(undefined)} wide><form className="ad-form" onSubmit={async ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(ev.currentTarget));try{await api('updates',{action:'save',id:edit?.id,...f});setEdit(undefined);load();onChange()}catch(x){setErr((x as Error).message)}}}>
+      <div className="ad-grid"><label className="ad-field">Company *<select name="employer" defaultValue={edit?.employer||''} required><option value="">Choose…</option>{d?.companies?.map((c:Any)=><option key={c.key} value={c.key}>{c.name}</option>)}</select></label>
+        <label className="ad-field">Type<select name="kind" defaultValue={edit?.kind||'news'}><option value="news">News</option><option value="hiring">Hiring</option><option value="event">Event</option><option value="achievement">Achievement</option><option value="announcement">Announcement</option></select></label>
+        <label className="ad-field">Status<select name="status" defaultValue={edit?.status||'published'}><option value="published">Published</option><option value="pending">Pending</option><option value="rejected">Rejected</option></select></label></div>
+      <label className="ad-field">Title *<input name="title" defaultValue={edit?.title} maxLength={140} required/></label>
+      <label className="ad-field">Update * (blank line between paragraphs)<textarea name="body" rows={8} defaultValue={edit?.body} required/></label>
+      <div className="ad-grid"><label className="ad-field">Image URL<input name="image" defaultValue={edit?.image}/></label><label className="ad-field">Link (URL or /path)<input name="link" defaultValue={edit?.link}/></label></div>
+      <div className="ad-actions"><button className="ad-btn primary">Save</button><button type="button" className="ad-btn" onClick={()=>setEdit(undefined)}>Cancel</button></div></form></Modal>}
+  </>;
+}
 /* ---------- shell ---------- */
-const NAV:[string,string][]=[['dashboard','Dashboard'],['apps','Applications'],['jobs','Jobs'],['requests','Job requests'],['employers','Employers'],['users','Users & CVs']];
+const NAV:[string,string][]=[['dashboard','Dashboard'],['apps','Applications'],['jobs','Jobs'],['requests','Job requests'],['updates','Company updates'],['employers','Employers'],['users','Users & CVs']];
 export default function Admin(){
   const [state,setState]=useState<'loading'|'login'|'off'|'in'>('loading'),[tab,setTab]=useState('dashboard'),[menu,setMenu]=useState(false),[badges,setBadges]=useState<Any>({});
   const check=useCallback(()=>api('?status=new').then(r=>setState(!r.enabled?'off':r.admin?'in':'login')).catch(()=>setState('login')),[]);
-  const refreshBadges=useCallback(()=>api('stats').then(s=>setBadges({apps:s.newApplications,requests:s.pendingJobs})).catch(()=>{}),[]);
+  const refreshBadges=useCallback(()=>api('stats').then(s=>setBadges({apps:s.newApplications,requests:s.pendingJobs,updates:s.pendingPosts})).catch(()=>{}),[]);
   useEffect(()=>{check();const h=()=>setTab((location.hash.slice(1)||'dashboard'));h();addEventListener('hashchange',h);return()=>removeEventListener('hashchange',h)},[check]);
   useEffect(()=>{if(state==='in')refreshBadges()},[state,tab,refreshBadges]);
   const go=(t:string)=>{location.hash=t;setMenu(false)};
@@ -190,6 +217,6 @@ export default function Admin(){
       <div className="ad-side-foot"><a href="/" target="_blank"><Ico n="ext"/>View website</a><button onClick={async()=>{await api('',{action:'logout'});check()}}><Ico n="out"/>Log out</button></div></aside>
     <div className="ad-scrim" onClick={()=>setMenu(false)}/>
     <main className="ad-main"><header className="ad-head"><button className="ad-icon ad-burger" onClick={()=>setMenu(!menu)} aria-label="Menu"><Ico n="menu"/></button><h1>{title}</h1></header>
-      <div className="ad-content">{tab==='apps'?<Applications/>:tab==='jobs'?<Jobs onChange={refreshBadges}/>:tab==='requests'?<Jobs pendingOnly onChange={refreshBadges}/>:tab==='employers'?<Employers/>:tab==='users'?<Users/>:<Dashboard go={go}/>}</div></main>
+      <div className="ad-content">{tab==='apps'?<Applications/>:tab==='jobs'?<Jobs onChange={refreshBadges}/>:tab==='requests'?<Jobs pendingOnly onChange={refreshBadges}/>:tab==='updates'?<Updates onChange={refreshBadges}/>:tab==='employers'?<Employers/>:tab==='users'?<Users/>:<Dashboard go={go}/>}</div></main>
   </div>;
 }
