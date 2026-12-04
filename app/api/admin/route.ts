@@ -16,9 +16,9 @@ export async function GET(req:Request){
   if(STATUSES.includes(status)){where.push('status=?');args.push(status)}
   if(q){where.push('(name LIKE ? OR phone LIKE ? OR email LIKE ? OR ref LIKE ? OR city LIKE ?)');args.push(...Array(5).fill(`%${q}%`))}
   const db=getDb();
-  const rows=db.prepare(`SELECT id,ref,job_id,job_title,employer,name,phone,email,city,experience,message,cv_file,cv_name,cv_link,status,notes,created FROM applications ${where.length?'WHERE '+where.join(' AND '):''} ORDER BY created DESC LIMIT 1000`).all(...args) as Row[];
+  const rows=db.prepare(`SELECT id,ref,job_id,job_title,employer,name,phone,email,city,gender,experience,message,cv_file,cv_name,cv_link,photo_file,status,notes,created FROM applications ${where.length?'WHERE '+where.join(' AND '):''} ORDER BY created DESC LIMIT 1000`).all(...args) as Row[];
   if(u.searchParams.get('format')==='csv'){
-    const cols=['ref','created','job_title','employer','name','phone','email','city','experience','status','notes','cv_link','message'];
+    const cols=['ref','created','job_title','employer','name','gender','phone','email','city','experience','status','notes','cv_link','message'];
     const esc=(v:unknown)=>{const s=String(v??'');return /[",\n]/.test(s)||/^[=+\-@]/.test(s)?'"'+s.replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"':s};
     const csv='﻿'+[cols.join(','),...rows.map(r=>cols.map(c=>esc(r[c])).join(','))].join('\n');
     return new Response(csv,{headers:{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="applications.csv"','Cache-Control':'private, no-store'}});
@@ -45,7 +45,8 @@ export async function POST(req:Request){
     return json({ok:true});
   }
   if(action==='delete'){
-    const r=getDb().prepare('SELECT cv_file FROM applications WHERE id=?').get(Number(b.id)) as {cv_file:string}|undefined;
+    const r=getDb().prepare('SELECT cv_file,photo_file FROM applications WHERE id=?').get(Number(b.id)) as {cv_file:string;photo_file:string}|undefined;
+    if(r?.photo_file&&/^HS-[\dA-Z-]+\.(jpg|png|webp)$/.test(r.photo_file)){const fs=await import('node:fs'),path=await import('node:path'),{dataDir}=await import('../../../lib/db');try{fs.unlinkSync(path.join(dataDir(),'photos',r.photo_file))}catch{}}
     if(r?.cv_file&&/^HS-[\dA-Z-]+\.(pdf|docx?)$/.test(r.cv_file)){const fs=await import('node:fs'),path=await import('node:path'),{dataDir}=await import('../../../lib/db');try{fs.unlinkSync(path.join(dataDir(),'cvs',r.cv_file))}catch{}}
     getDb().prepare('DELETE FROM applications WHERE id=?').run(Number(b.id));return json({ok:true});
   }

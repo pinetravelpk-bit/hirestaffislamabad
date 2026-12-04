@@ -20,5 +20,9 @@ export function getDb(){
     CREATE INDEX IF NOT EXISTS posts_employer ON posts(employer,status);
     CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS cvs(user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,data TEXT NOT NULL,published INTEGER NOT NULL DEFAULT 1,show_contact INTEGER NOT NULL DEFAULT 1,views INTEGER NOT NULL DEFAULT 0,updated TEXT NOT NULL);`);
+  // columns added after launch
+  const cols=(db.prepare('PRAGMA table_info(applications)').all() as {name:string}[]).map(c=>c.name);
+  if(!cols.includes('gender'))db.exec("ALTER TABLE applications ADD COLUMN gender TEXT NOT NULL DEFAULT ''");
+  if(!cols.includes('photo_file'))db.exec("ALTER TABLE applications ADD COLUMN photo_file TEXT NOT NULL DEFAULT ''");
   return db;
 }
