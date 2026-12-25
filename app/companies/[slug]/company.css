@@ -34,3 +34,4 @@
 .cp-upd-head h2{margin:0!important}
 .cp-upd-head .nx-btn{min-height:40px;padding:8px 14px}
 .cp-grid .up-list{margin-top:12px}
+@media(max-width:600px){.cp-hero{grid-template-columns:1fr;gap:14px}.cp-logo{width:72px;height:72px}.cp-hero h1{font-size:34px}}

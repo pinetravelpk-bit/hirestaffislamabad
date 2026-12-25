@@ -16,3 +16,25 @@
 .nx-header .hs-hire-btn img{display:block;height:28px;width:auto;max-width:150px;object-fit:contain}
 .nx-header .hs-hire-btn:hover{background:#f3f4ed;color:#242420}
 @media(max-width:700px){.nx-header .hs-hire-btn{padding:5px 8px}.nx-header .hs-hire-btn img{height:22px;max-width:96px}}
+/* Readability & touch-friendliness pass (contrast ≥ 4.5:1, tap targets ≥ 40px on phones) */
+.nx .nx-footer p{color:#5a6549}
+.nx .nx-footer>div>a:not(.nx-logo){color:#4f5b3f;padding:6px 0;margin-bottom:4px}
+.nx .nx-hero-foot{color:#5c6150;font-size:12px}
+.nx .nx-hero-foot>span:last-child{font-size:12px;max-width:none}
+.nx .nx-note{color:#596249}
+.nx-announcement a{padding:8px 0}
+@media(max-width:700px){
+.nx .hs-motion-toggle{display:none}
+.nx .nx-hero-foot{font-size:12px}
+.nx .nx-hero-foot>span:last-child{font-size:12px}
+.nx-announcement{font-size:10px}
+.nx .nx-header .hs-hire-btn{padding:8px}
+.nx .nx-header .hs-hire-btn img{height:24px;width:auto}
+.nx .hs-hire-link{display:inline-block;padding:6px 0}
+}
+@media(max-width:380px){.nx .nx-header .jp-header-cta .jp-free-badge{display:none}}
+.nx .nx-opportunity-strip .nx-preview-job>p.nx-job-outcome{min-height:0;font-size:15px}.nx .nx-preview-job .nx-salary{font-size:17px}
+.nx .jp-board-heading p,.nx .jp-free-card>p,.nx .hb-empty>p,.nx .hb-top p{color:#525a46}
+.nx .nx-goals a{display:inline-flex;align-items:center;font-size:13px;border:1px solid #cfd4c4;border-radius:25px;padding:8px 14px;min-height:40px;background:#fff;color:#242420}
+.nx .nx-goals a:hover{background:#242420;color:#fff;border-color:#242420}
+@media(max-width:700px){.nx .jp-board-heading{padding-top:22px}.nx .jp-board-heading h1{font-size:34px;line-height:1.05}.nx .jp-board-heading>.nx-btn{display:none}.nx .jp-board-heading p{font-size:15px}}

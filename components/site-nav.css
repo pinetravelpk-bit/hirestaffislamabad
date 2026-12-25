@@ -1,0 +1,10 @@
+.hs-mnav{display:none}
+@media(max-width:760px){
+.hs-mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fffef8f7;backdrop-filter:blur(12px);border-top:1px solid #d6ddca;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #2935210d;font-family:Arial,Helvetica,sans-serif}
+.hs-mnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;border-radius:10px;font-size:12px;line-height:1.2;color:#47513b;text-decoration:none}
+.hs-mnav a.active{background:#f1e0d5;color:#8f3c1f;font-weight:700}
+.hs-mnav svg{width:22px;height:22px}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.nx-mobile-nav:not(:has(button)),.hb-mobile-nav{display:none!important}
+.hb-app{padding-bottom:40px!important}
+}

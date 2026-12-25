@@ -27,8 +27,8 @@ export function jobErrors(j:Job,now=Date.now()):string[]{const errors:string[]=[
  if([j.salaryMin,j.salaryMax].some(v=>v&&(!Number.isFinite(Number(v))||Number(v)<=0||Number(v)>1000000000)))errors.push('Enter a salary amount between 1 and 1,000,000,000, or leave it blank.');
  if(j.salaryMin&&j.salaryMax&&Number(j.salaryMin)>Number(j.salaryMax))errors.push('Maximum salary must be at least the minimum salary.');
  if(!Number.isInteger(Number(j.vacancies))||Number(j.vacancies)<1||Number(j.vacancies)>1000)errors.push('Vacancies must be a whole number between 1 and 1,000.');
- if(j.applyMethod==='url'&&!webURL(j.applyUrl))errors.push('Add a complete https:// or http:// application URL.');
- if(j.applyMethod==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(j.applyEmail))errors.push('Add a valid application email.');
+ if(j.applyMethod==='url'&&j.applyUrl&&!webURL(j.applyUrl))errors.push('Add a complete https:// or http:// application URL.');
+ if(j.applyMethod==='email'&&j.applyEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(j.applyEmail))errors.push('Add a valid application email.');
  const close=closingTime(j.deadline);if(!Number.isFinite(close)||close<now)errors.push('Choose a valid closing date, today or later.');
  return errors;
 }
