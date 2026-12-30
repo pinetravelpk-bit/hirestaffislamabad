@@ -1,3 +1,4 @@
+import ExplainerVideo from '../../../components/explainer-video';
 import {notFound} from 'next/navigation';
 import type {Metadata} from 'next';
 import {Header,Icon,Tag} from '../../next/ui';
@@ -47,6 +48,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
           <h2>Requirements</h2>
           <ul>{lines(j.requirements).map(l=><li key={l}>{l.replace(/^•\s*/,'')}</li>)}</ul>
           {j.benefits&&<><h2>Benefits</h2><p>{j.benefits}</p></>}
+          <ExplainerVideo k={'job-'+r.id} path={`/vacancies/${r.id}/`} heading={`${j.title}: the job in 20 seconds`} compact/>
           {open&&<section id="apply" className="ap-section"><h2>Apply for this job</h2><p>Send your application directly on Hirestaff Islamabad. It takes about two minutes.</p><ApplyForm jobId={r.id} title={j.title}/></section>}
           <p className="nx-note">Applying is free. Never pay anyone to apply for a job. Report suspicious requests to the Hirestaff team.</p>
         </article>

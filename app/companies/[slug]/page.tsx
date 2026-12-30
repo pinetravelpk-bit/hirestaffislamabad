@@ -1,3 +1,4 @@
+import ExplainerVideo from '../../../components/explainer-video';
 import {notFound} from 'next/navigation';
 import type {Metadata} from 'next';
 import {Header,Icon,Tag} from '../../next/ui';
@@ -53,6 +54,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
         <article>
           <h2>About {e.name}</h2>{e.about!.map((p,i)=><p key={i}>{p}</p>)}
           {e.services?.length?<><h2>Services & departments</h2><div className="cp-chips">{e.services.map(s=><span key={s}>{s}</span>)}</div></>:null}
+          <ExplainerVideo k={'company-'+slug} path={`/companies/${slug}/`} heading={`${e.name} in 20 seconds`} compact/>
           <h2 id="jobs">Open jobs at {e.name}</h2>
           {jobs.length?<div className="cp-jobs">{jobs.map(j=><a key={j.id} href={`/vacancies/${j.id}/`} className="cp-job"><div><h3>{j.job.title}</h3><p>{j.job.type} · {j.job.mode==='Remote'?'Remote':j.job.city}{Number(j.job.vacancies)>1?` · ${j.job.vacancies} openings`:''}</p></div><div className="cp-job-side"><strong>{salaryLabel(j.job)}</strong><small>Apply by {dateText(j.job.deadline)}</small></div></a>)}</div>
           :<div className="cp-empty"><p>No open vacancies right now. New jobs appear here as soon as they are posted.</p><div className="hb-wrap"><a className="nx-btn nx-dark" href="/find-jobs/">Browse all jobs</a><a className="nx-btn nx-outline" href="/cv/">Get your CV ready</a></div></div>}

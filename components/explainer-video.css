@@ -1,0 +1,7 @@
+.hs-video{max-width:1100px;margin:40px auto;padding:0 20px;font-family:Arial,Helvetica,sans-serif}
+.hs-video-head h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 16px;color:#242420}
+.hs-video .nx-kicker{font-size:12px;letter-spacing:.13em;font-weight:700;color:#8b3e2a;margin:0 0 10px}
+.hs-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#242420;border:1px solid #d9ddcf;box-shadow:0 18px 40px #2e33241c}
+.hs-video.compact{padding:0;margin:28px 0}
+.hs-video.compact .hs-video-head h2{font-size:22px}
+@media(max-width:700px){.hs-video{margin:28px auto;padding:0 16px}.hs-video video{border-radius:12px}}

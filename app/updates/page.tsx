@@ -1,3 +1,4 @@
+import ExplainerVideo from '../../components/explainer-video';
 import type {Metadata} from 'next';
 import {Header} from '../next/ui';
 import PostCard from '../../components/post-card';
@@ -17,6 +18,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{company
   return <div className="nx hb-app"><JsonLd data={ld}/><Header/>
     <main className="nx-container up-main">
       <section className="up-hero"><p className="nx-kicker">COMPANY UPDATES</p><h1>What’s new at companies<br/><em>hiring near you.</em></h1><p>Hiring announcements, news, events and achievements from employers in Islamabad, Rawalpindi and across Pakistan.</p></section>
+      {!c&&<ExplainerVideo k="page-updates" path="/updates/" compact/>}
       <form className="up-bar" action="/updates/"><select name="company" defaultValue={c} aria-label="Filter by company"><option value="">All companies</option>{companies.map(x=><option key={x.k} value={x.k}>{x.n}</option>)}</select><button className="nx-btn nx-outline">Filter</button><a className="nx-btn nx-dark" href={'/updates/new/'+(c?'?company='+c:'')}>Share your company’s update</a></form>
       {posts.length?<div className="up-list">{posts.map(p=><PostCard key={p.id} p={p}/>)}</div>:<div className="up-empty"><p>No updates yet{c?' from '+emp[c].name:''}. Companies can share news and hiring announcements here.</p><a className="nx-btn nx-dark" href="/updates/new/">Share an update</a></div>}
       <p className="nx-note">Updates are submitted by companies or written by the {site.name} team, and reviewed before publishing. Never pay anyone to apply for a job.</p>
